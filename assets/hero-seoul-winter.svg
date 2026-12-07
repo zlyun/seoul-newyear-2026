@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="45%" stop-color="#1c2541"/>
+      <stop offset="78%" stop-color="#3a405a"/>
+      <stop offset="100%" stop-color="#d97757"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b263b"/>
+      <stop offset="40%" stop-color="#273854"/>
+      <stop offset="100%" stop-color="#0d1b2a"/>
+    </linearGradient>
+    <radialGradient id="sunsetGlow" cx="72%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#ffbe76" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#e07a5f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1c2541" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="namsanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#182236"/>
+      <stop offset="100%" stop-color="#0e1624"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="720" fill="url(#sky)"/>
+  <rect width="1600" height="720" fill="url(#sunsetGlow)"/>
+
+  <!-- Stars -->
+  <g fill="#fff8e7" opacity="0.65">
+    <circle cx="160" cy="88" r="1.5"/><circle cx="310" cy="64" r="1.2"/><circle cx="480" cy="110" r="1.8"/>
+    <circle cx="670" cy="52" r="1.2"/><circle cx="890" cy="95" r="1.6"/><circle cx="1180" cy="70" r="1.4"/>
+    <circle cx="1390" cy="115" r="1.8"/><circle cx="1490" cy="62" r="1.2"/><circle cx="240" cy="170" r="1.1"/>
+  </g>
+
+  <!-- Distant Bukhansan ridge -->
+  <path d="M0,390 L180,335 L330,360 L510,295 L690,348 L880,310 L1080,345 L1260,305 L1460,350 L1600,320 L1600,450 L0,450 Z" fill="#162034" opacity="0.7"/>
+
+  <!-- Namsan Mountain & Tower -->
+  <path d="M420,445 Q650,275 820,270 Q990,265 1230,445 Z" fill="url(#namsanGrad)"/>
+  <g transform="translate(820, 118)">
+    <rect x="-4" y="38" width="8" height="122" fill="#25324b"/>
+    <rect x="-26" y="42" width="52" height="14" rx="4" fill="#2d3b57"/>
+    <rect x="-32" y="28" width="64" height="15" rx="3" fill="#3a4c6e"/>
+    <rect x="-22" y="20" width="44" height="8" rx="2" fill="#f4a261" opacity="0.9"/>
+    <rect x="-18" y="34" width="36" height="4" fill="#ffd166" opacity="0.85"/>
+    <line x1="0" y1="20" x2="0" y2="-28" stroke="#e9c46a" stroke-width="2.5"/>
+    <circle cx="0" cy="-28" r="4" fill="#ffd166"/>
+    <circle cx="0" cy="-28" r="14" fill="#ffd166" opacity="0.22"/>
+  </g>
+
+  <!-- Seoul City Skyline -->
+  <g fill="#111a2b">
+    <rect x="40" y="345" width="48" height="100"/><rect x="96" y="310" width="54" height="135"/>
+    <rect x="160" y="360" width="42" height="85"/><rect x="212" y="290" width="64" height="155"/>
+    <rect x="288" y="330" width="52" height="115"/><rect x="352" y="365" width="68" height="80"/>
+    <rect x="440" y="378" width="48" height="67"/><rect x="502" y="352" width="56" height="93"/>
+    <rect x="970" y="355" width="58" height="90"/><rect x="1040" y="315" width="66" height="130"/>
+    <rect x="1120" y="348" width="48" height="97"/><rect x="1182" y="275" width="62" height="170"/>
+    <rect x="1256" y="328" width="55" height="117"/><rect x="1325" y="220" width="52" height="225"/>
+    <polygon points="1325,220 1351,140 1377,220" fill="#18253d"/>
+    <rect x="1392" y="305" width="74" height="140"/><rect x="1478" y="345" width="62" height="100"/>
+  </g>
+
+  <!-- Warm glowing building windows -->
+  <g fill="#ffd166" opacity="0.68">
+    <rect x="108" y="325" width="8" height="5"/><rect x="124" y="325" width="8" height="5"/>
+    <rect x="108" y="342" width="8" height="5"/><rect x="124" y="342" width="8" height="5"/>
+    <rect x="226" y="308" width="10" height="5"/><rect x="246" y="308" width="10" height="5"/>
+    <rect x="226" y="324" width="10" height="5"/><rect x="246" y="324" width="10" height="5"/>
+    <rect x="1055" y="332" width="9" height="5"/><rect x="1074" y="332" width="9" height="5"/>
+    <rect x="1196" y="294" width="10" height="5"/><rect x="1216" y="294" width="10" height="5"/>
+    <rect x="1196" y="312" width="10" height="5"/><rect x="1216" y="312" width="10" height="5"/>
+    <rect x="1340" y="242" width="8" height="5"/><rect x="1354" y="242" width="8" height="5"/>
+    <rect x="1340" y="262" width="8" height="5"/><rect x="1354" y="262" width="8" height="5"/>
+    <rect x="1410" y="322" width="11" height="5"/><rect x="1430" y="322" width="11" height="5"/>
+  </g>
+
+  <!-- Han River -->
+  <rect x="0" y="445" width="1600" height="275" fill="url(#river)"/>
+
+  <!-- Illuminated Han River Bridge -->
+  <g>
+    <rect x="0" y="476" width="1600" height="10" fill="#0d1522"/>
+    <line x1="0" y1="474" x2="1600" y2="474" stroke="#f4a261" stroke-width="2" opacity="0.8"/>
+    <!-- Bridge towers & arches -->
+    <path d="M220,476 L245,405 L270,476" fill="none" stroke="#e9c46a" stroke-width="3.5" opacity="0.75"/>
+    <path d="M580,476 L605,395 L630,476" fill="none" stroke="#e9c46a" stroke-width="3.5" opacity="0.8"/>
+    <path d="M980,476 L1005,395 L1030,476" fill="none" stroke="#e9c46a" stroke-width="3.5" opacity="0.8"/>
+    <path d="M1330,476 L1355,405 L1380,476" fill="none" stroke="#e9c46a" stroke-width="3.5" opacity="0.75"/>
+    <path d="M245,405 Q425,470 605,395 Q792,472 1005,395 Q1180,470 1355,405" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- Water reflections -->
+  <g fill="#f4a261" opacity="0.32">
+    <rect x="235" y="505" width="22" height="3" rx="1.5"/>
+    <rect x="595" y="512" width="28" height="3" rx="1.5"/>
+    <rect x="588" y="534" width="38" height="2.5" rx="1"/>
+    <rect x="810" y="500" width="18" height="3" rx="1.5"/>
+    <rect x="804" y="526" width="30" height="2.5" rx="1"/>
+    <rect x="995" y="510" width="26" height="3" rx="1.5"/>
+    <rect x="1340" y="508" width="24" height="3" rx="1.5"/>
+    <rect x="1120" y="548" width="52" height="2.5" rx="1" fill="#e07a5f"/>
+  </g>
+
+  <!-- Snowflakes -->
+  <g fill="#ffffff" opacity="0.45">
+    <circle cx="140" cy="240" r="2"/><circle cx="380" cy="190" r="2.5"/><circle cx="620" cy="230" r="1.8"/>
+    <circle cx="770" cy="160" r="2.2"/><circle cx="940" cy="215" r="2"/><circle cx="1150" cy="180" r="2.6"/>
+    <circle cx="1310" cy="240" r="1.8"/><circle cx="1460" cy="195" r="2.2"/><circle cx="490" cy="310" r="1.6"/>
+    <circle cx="1060" cy="285" r="2"/>
+  </g>
+</svg>

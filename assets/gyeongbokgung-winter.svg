@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="palaceSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ecae6"/>
+      <stop offset="60%" stop-color="#f3e9dc"/>
+      <stop offset="100%" stop-color="#ffcdb2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#palaceSky)"/>
+
+  <!-- Bukhansan Mountain Ridge -->
+  <path d="M0,310 L110,205 L220,245 L350,155 L465,215 L610,165 L730,225 L800,195 L800,360 L0,360 Z" fill="#5e6b7c" opacity="0.72"/>
+  <path d="M0,315 L140,240 L290,275 L430,210 L580,260 L720,225 L800,255 L800,360 L0,360 Z" fill="#3f4c5c" opacity="0.82"/>
+
+  <!-- Stone Terrace Platform -->
+  <rect x="80" y="345" width="640" height="45" fill="#d9d4cb"/>
+  <rect x="115" y="315" width="570" height="32" fill="#e6e1d8"/>
+
+  <!-- Palace Pillars -->
+  <g fill="#9e2a2b">
+    <rect x="170" y="232" width="18" height="84"/>
+    <rect x="265" y="232" width="18" height="84"/>
+    <rect x="391" y="232" width="18" height="84"/>
+    <rect x="517" y="232" width="18" height="84"/>
+    <rect x="612" y="232" width="18" height="84"/>
+  </g>
+  <rect x="188" y="242" width="424" height="72" fill="#4f3829"/>
+  <rect x="188" y="232" width="424" height="14" fill="#2a7b66"/>
+
+  <!-- Double Curved Korean Tiled Roof (Giwa) -->
+  <!-- Lower roof -->
+  <path d="M108,242 Q260,218 400,202 Q540,218 692,242 L640,210 L160,210 Z" fill="#2b2d42"/>
+  <path d="M126,225 Q400,196 674,225" fill="none" stroke="#4a4e69" stroke-width="5"/>
+  <!-- Upper tier -->
+  <rect x="236" y="168" width="328" height="42" fill="#9e2a2b"/>
+  <rect x="236" y="162" width="328" height="10" fill="#2a7b66"/>
+  <path d="M180,174 Q295,148 400,118 Q505,148 620,174 L568,140 L232,140 Z" fill="#25283b"/>
+  <path d="M232,140 Q400,126 568,140" fill="none" stroke="#5c6078" stroke-width="4"/>
+
+  <!-- Stone Courtyard Foreground -->
+  <rect x="0" y="390" width="800" height="130" fill="#cfc9be"/>
+  <g stroke="#b5afa4" stroke-width="2">
+    <line x1="0" y1="425" x2="800" y2="425"/>
+    <line x1="0" y1="468" x2="800" y2="468"/>
+    <line x1="250" y1="390" x2="180" y2="520"/>
+    <line x1="400" y1="390" x2="400" y2="520"/>
+    <line x1="550" y1="390" x2="620" y2="520"/>
+  </g>
+</svg>

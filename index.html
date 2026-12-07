@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>首尔跨年 4 天 3 晚路线地图与品牌全览（2026.12.30 – 2027.01.02）</title>
+  <meta name="description" content="5人同行首尔跨年4天3晚终极攻略：包含交互式路线地图、全品牌精准定位、分批返程、皮肤科术后护理及行前核对清单。" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>SEOUL NYE 2026–2027 · 5人全览指南</span>
+      </div>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#map-section">路线地图</a>
+        <a href="#itinerary-section">每日行程</a>
+        <a href="#departure-section">1/2 分批返程</a>
+        <a href="#shopping-section">品牌清单</a>
+        <a href="#checklist-section">行前与术后清单</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-bg" src="assets/hero-seoul-winter.svg" alt="首尔冬季黄昏南山塔与汉江天际线插画" />
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">2026.12.30 (Wed) — 2027.01.02 (Sat) · 4 Days 3 Nights</div>
+      <h1>首尔跨年 4 天 3 晚路线地图与全品牌攻略</h1>
+      <p class="hero-subtitle">
+        整合 5 人冬季交通方案、延世路 1/1 元旦皮肤科双线行程、江南 Goyard、圣水洞 3 小时主街横扫、汝矣岛日落泡面、明洞新罗免税与汉南洞顺坡买买买——点击任意品牌即可在地图飞跃定位并一键复制韩文进 Naver Map。
+      </p>
+      <div class="hero-pills">
+        <div class="hero-pill">👥 <strong>5 人同行</strong> · Venti / 2+3 叫车</div>
+        <div class="hero-pill">🏠 <strong>Verdi Stay</strong> · 麻浦区厅站 4 号口 5 分钟</div>
+        <div class="hero-pill">💉 <strong>1/1 皮肤科</strong> · 4 人延世路 + 1 人西村</div>
+        <div class="hero-pill">✈️ <strong>1/2 分 3 批返程</strong> · 12:30 / 15:00 / 17:50</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 4 Quick Principle Cards -->
+    <section class="rules-strip" aria-label="核心锚点与交通总原则">
+      <article class="rule-card">
+        <h3>🏠 民宿锚点 · Verdi Stay</h3>
+        <p>
+          麻浦区成山洞 278-36（401 室），6 号线麻浦区厅站 4 号口步行 5 分钟。<br />
+          <button class="copy-inline" data-copy="서울특별시 마포구 월드컵로32길 29">复制韩文地址</button>
+          <button class="copy-inline" data-focus-id="verdi-stay">地图定位</button>
+        </p>
+      </article>
+      <article class="rule-card">
+        <h3>🚐 5 人用车铁律（禁挤普通车）</h3>
+        <p>普通出租车限 4 人！去程 <strong>12/30 订 1 辆 9 座接机专车</strong>；市内首选 <strong>Kakao T Venti</strong>，高峰双手机同步叫 <strong>2 辆普通车（2+3）</strong>；去汉南坐 6 号线一线直达。</p>
+      </article>
+      <article class="rule-card">
+        <h3>🗓️ 元旦档期分工逻辑</h3>
+        <p>百货清仓与 Goyard 集中在 <strong>12/31</strong>；<strong>1/1 元旦</strong>仅逛已核实营业的延世路皮肤科、西村、景福宫（16:00 截止）、<strong>新罗免税店首尔店</strong>与汉南洞。</p>
+      </article>
+      <article class="rule-card">
+        <h3>🥩 三晚餐饮零重复</h3>
+        <p>12/30 晚弘大猪蹄/土豆汤/汤饭 → <strong>12/31 晚唯一一顿韩牛+牛肠烤肉大餐</strong>（4 人勿饮酒）→ 1/1 参鸡汤 & 汉南明太鱼干汤（术后无辣无油烟）。</p>
+      </article>
+    </section>
+
+    <!-- Interactive Route Map Section -->
+    <section id="map-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Interactive Route &amp; Brand Atlas</div>
+          <h2 class="section-title">交互式全行程路线地图与品牌定位（共 60+ 精准坐标点）</h2>
+          <p class="section-desc">支持按天数切换路线轨迹、按核心商圈一键缩放，以及按品类筛选店铺。点击地图标点或左侧列表即可查看必买亮点与一键导航。</p>
+        </div>
+      </div>
+
+      <div class="map-workbench">
+        <div class="map-toolbar">
+          <div class="toolbar-row" id="day-filters">
+            <span class="toolbar-label">按天路线</span>
+          </div>
+          <div class="toolbar-row" id="district-filters">
+            <span class="toolbar-label">商圈缩放</span>
+          </div>
+          <div class="toolbar-row" id="category-filters">
+            <span class="toolbar-label">品类筛选</span>
+            <div class="search-box">
+              <input id="place-search" type="search" placeholder="搜索品牌 / 餐厅 / 韩文名..." aria-label="搜索品牌或地点" />
+            </div>
+          </div>
+        </div>
+
+        <div class="map-grid">
+          <aside class="map-sidebar" aria-label="路线地点列表">
+            <div class="sidebar-count">
+              <span id="visible-count">加载中...</span>
+              <button class="copy-inline" id="reset-filters-btn">重置筛选</button>
+            </div>
+            <div id="place-list"></div>
+          </aside>
+
+          <div class="map-canvas-wrap">
+            <div id="seoul-map" role="region" aria-label="首尔跨年行程交互地图"></div>
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-line" style="background:#8b5cf6"></span>Day 1 · 12/30</span>
+              <span class="legend-item"><span class="legend-line" style="background:#c84b31"></span>Day 2 · 12/31</span>
+              <span class="legend-item"><span class="legend-line" style="background:#1d7874"></span>Day 3 · 1/1</span>
+              <span class="legend-item"><span class="legend-line" style="background:#2563eb"></span>Day 4 · 1/2</span>
+              <span class="legend-item"><span class="cat-dot" style="background:#161b26"></span>民宿锚点</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day-by-Day Editorial Itinerary -->
+    <section id="itinerary-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Day-by-Day Visual Itinerary</div>
+          <h2 class="section-title">每日精确动线、双线并行与真实口碑店铺</h2>
+          <p class="section-desc">点击下方任意门店徽章，页面将平滑跳转至上方地图并定位高亮该店。</p>
+        </div>
+      </div>
+      <div id="day-cards" class="day-cards"></div>
+    </section>
+
+    <!-- Day 4 Split Departure Board -->
+    <section id="departure-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">2027-01-02 (Sat) Split Departure</div>
+          <h2 class="section-title">1 月 2 日三批次返程时间轴与仁川机场提货退税</h2>
+          <p class="section-desc">因分 12:30 / 15:00 / 17:50 三批起飞，无需订 9 座送机专车；后两批可利用上午空档轻装补逛。</p>
+        </div>
+      </div>
+      <div id="departure-board" class="batch-grid"></div>
+      <div class="airport-steps">
+        <div class="airport-step">
+          <strong>Step 1 · 托运前先扫退税机</strong>
+          <p>务必提前 3 小时到航站楼，先在自助退税机（Tax Refund Kiosk）刷护照 + 皮肤科及购物退税单；市内买的 &gt;100ml 香水/身体乳务必放托运行李。</p>
+        </div>
+        <div class="airport-step">
+          <strong>Step 2 · 核对 T1 vs T2 航站楼</strong>
+          <p>线上免税店下单时，三批人务必各自填写<strong>本人 1/2 航班号与实际航站楼</strong>，不能跨航站楼提货；12:30 起飞 2 人务必在 1/1 晚结账完毕。</p>
+        </div>
+        <div class="airport-step">
+          <strong>Step 3 · 禁区内领现金与提货</strong>
+          <p>过安检后先领现金退税（若未选退卡/支付宝），再去新罗 / 乐天 / 新世界提货点排队取货（留足 30–40 分钟；密封袋免税香水直飞可直接手提登机）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorized Shopping Atlas -->
+    <section id="shopping-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Curated Shopping &amp; Experience Guide</div>
+          <h2 class="section-title">全品类高口碑必买清单与冬季实操指南</h2>
+          <p class="section-desc">综合 Naver（내돈내산）、YouTube、小红书真实测评，点击「地图定位」可直接跳转至对应专柜或旗舰店。</p>
+        </div>
+      </div>
+      <div id="shopping-tabs" class="shopping-tabs"></div>
+      <div id="shopping-panel" class="shopping-panel"></div>
+    </section>
+
+    <!-- Interactive Checklist -->
+    <section id="checklist-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Interactive Pre-Trip &amp; Post-Op Tracker</div>
+          <h2 class="section-title">行前预订、退税避雷与皮肤科术后 24 小时速查清单</h2>
+          <p class="section-desc">勾选进度会自动保存在当前浏览器本地存储中，方便 5 人出发前逐项核销。</p>
+        </div>
+      </div>
+      <div class="checklist-wrap">
+        <div class="progress-head">
+          <span id="checklist-progress-text">已完成 0 / 0 项</span>
+          <button class="copy-inline" id="reset-checklist-btn">清空勾选</button>
+        </div>
+        <div class="progress-bar"><div id="checklist-progress-fill" class="progress-fill"></div></div>
+        <div id="checklist-columns" class="check-columns"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    首尔跨年 4 天 3 晚出行攻略网页版（2026-12-30 至 2027-01-02 · 5 人行程）· 地图数据基于 OpenStreetMap / CartoDB · 出发前建议在 Naver Map 搜索韩文原名核对元旦实时营业状态
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
