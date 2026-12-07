@@ -1,5 +1,5 @@
 (() => {
-  const { CATEGORIES, DAY_META, DISTRICTS, PLACES, ROUTES, DAYS, DEPARTURE_BATCHES, SHOPPING_GUIDE, CHECKLIST } = window.SEOUL_DATA;
+  const { CATEGORIES, VERIFIED_NOTICES, UNVERIFIED_CLOSED_HANNAM, DAY_META, DISTRICTS, PLACES, ROUTES, DAYS, DEPARTURE_BATCHES, SHOPPING_GUIDE, CHECKLIST } = window.SEOUL_DATA;
 
   const state = {
     day: "all",
@@ -199,8 +199,14 @@
   function makePinIcon(place) {
     const cat = CATEGORIES[place.category];
     const isHome = place.category === "home" && place.id === "verdi-stay";
-    const cls = isHome ? "home" : place.major ? "major" : "brand";
-    const bg = isHome ? "#161b26" : cat.color;
+    const cls = [
+      isHome ? "home" : place.major ? "major" : "brand",
+      place.approx ? "approx" : "",
+      place.nydRisk ? "nyd-risk" : ""
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const bg = isHome ? "#161b26" : place.approx ? "#6b7280" : cat.color;
     const text = place.seq || "•";
     const size = isHome ? 30 : place.major ? 28 : 20;
 
@@ -218,15 +224,23 @@
     const navQuery = encodeURIComponent(place.searchKr || place.kr);
     const navUrl = `https://map.naver.com/p/search/${navQuery}`;
     const dayText = place.days.map((d) => `Day ${d}`).join(" / ");
+    const riskBadge = place.nydRisk ? `<span class="badge-risk">⚠️ 1/1 闭店风险</span>` : "";
+    const approxBadge = place.approx ? `<span class="badge-approx">位置待核对</span>` : "";
+    const approxTip = place.approx
+      ? `<div style="margin:6px 0 8px;padding:5px 8px;border-radius:7px;background:#f3f4f6;color:#374151;font-size:0.75rem;">📍 灰色图钉仅街区大致定位，到了附近请用韩文名在 Naver Map 确认门牌。</div>`
+      : "";
     return `
       <div class="popup-card">
         <div class="popup-kicker">
           <span class="badge-cat" style="background:${cat.color}">${escapeHtml(cat.label)}</span>
           <span class="badge-day">${escapeHtml(dayText)}</span>
+          ${riskBadge}
+          ${approxBadge}
         </div>
         <h4 class="popup-title">${escapeHtml(place.name)}</h4>
         <div class="popup-kr">${escapeHtml(place.en)} · <strong>${escapeHtml(place.kr)}</strong></div>
         <p class="popup-desc"><strong>${escapeHtml(place.time)}</strong><br/>${escapeHtml(place.desc)}</p>
+        ${approxTip}
         <div class="popup-actions">
           <button type="button" class="popup-btn" data-copy="${escapeHtml(place.searchKr || place.kr)}">复制韩文名</button>
           <a class="popup-btn primary" href="${navUrl}" target="_blank" rel="noopener noreferrer">Naver Map ↗</a>
@@ -293,13 +307,15 @@
         const cat = CATEGORIES[p.category];
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "place-item" + (state.selectedId === p.id ? " selected" : "");
+        card.className = "place-item" + (state.selectedId === p.id ? " selected" : "") + (p.nydRisk ? " nyd-risk" : "");
         card.dataset.id = p.id;
         card.innerHTML = `
           <div class="place-top">
             <div class="place-badges">
-              ${p.seq ? `<span class="badge-seq" style="background:${cat.color}">${escapeHtml(p.seq)}</span>` : ""}
+              ${p.seq ? `<span class="badge-seq" style="background:${p.approx ? "#6b7280" : cat.color}">${escapeHtml(p.seq)}</span>` : ""}
               <span class="badge-cat" style="background:${cat.color}">${escapeHtml(cat.short)}</span>
+              ${p.nydRisk ? `<span class="badge-risk">⚠️ 1/1闭店风险</span>` : ""}
+              ${p.approx ? `<span class="badge-approx">位置待核对</span>` : ""}
               <span class="badge-day">${escapeHtml(p.time)}</span>
             </div>
           </div>
@@ -371,7 +387,9 @@
               const p = placeMap.get(pid);
               if (!p) return "";
               const cat = CATEGORIES[p.category];
-              return `<button type="button" class="brand-pill" data-focus-id="${escapeHtml(p.id)}"><span class="cat-dot" style="background:${cat.color}"></span>${escapeHtml(p.name)}</button>`;
+              const riskCls = p.nydRisk ? " nyd-risk" : "";
+              const prefix = p.nydRisk ? "⚠️ " : "";
+              return `<button type="button" class="brand-pill${riskCls}" data-focus-id="${escapeHtml(p.id)}"><span class="cat-dot" style="background:${p.approx ? "#6b7280" : cat.color}"></span>${prefix}${escapeHtml(p.name)}</button>`;
             })
             .join("");
 
@@ -585,8 +603,57 @@
     });
   }
 
+  function renderNoticesAndUnverified() {
+    const noticesEl = $("#notices-grid");
+    if (noticesEl && VERIFIED_NOTICES) {
+      noticesEl.innerHTML = VERIFIED_NOTICES.map(
+        (n) => `
+        <article class="notice-item level-${escapeHtml(n.level)}">
+          <span class="notice-tag">${escapeHtml(n.tag)}</span>
+          <h4>${escapeHtml(n.title)}</h4>
+          <p>${escapeHtml(n.text)}</p>
+        </article>
+      `
+      ).join("");
+    }
+
+    const closedEl = $("#closed-hannam-list");
+    if (closedEl && UNVERIFIED_CLOSED_HANNAM) {
+      closedEl.innerHTML = UNVERIFIED_CLOSED_HANNAM.map(
+        (c) => `
+        <div class="closed-item">
+          <h4>${escapeHtml(c.name)} · <small>${escapeHtml(c.kr)}</small></h4>
+          <div class="closed-status">${escapeHtml(c.status)}</div>
+          <p>${escapeHtml(c.note)}</p>
+        </div>
+      `
+      ).join("");
+    }
+
+    const approxEl = $("#approx-places-list");
+    if (approxEl) {
+      const approxItems = PLACES.filter((p) => p.approx);
+      approxEl.innerHTML = approxItems
+        .map(
+          (p) => `
+        <div class="approx-chip">
+          <strong>${escapeHtml(p.name)}</strong>
+          <div class="kr">${escapeHtml(p.kr)}</div>
+          <div class="approx-actions">
+            <button type="button" class="copy-inline" data-copy="${escapeHtml(p.searchKr || p.kr)}">复制韩文</button>
+            <button type="button" class="copy-inline" data-focus-id="${escapeHtml(p.id)}">地图看街区</button>
+            <a class="copy-inline" style="text-decoration:none;" href="https://map.naver.com/p/search/${encodeURIComponent(p.searchKr || p.kr)}" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+  }
+
   function bootstrap() {
     initMap();
+    renderNoticesAndUnverified();
     renderFilterControls();
     renderMapAndList(true);
     renderDayCards();

@@ -16,10 +16,12 @@
         <span>SEOUL NYE 2026–2027 · 5人全览指南</span>
       </div>
       <nav class="nav-links" aria-label="页面导航">
+        <a href="#notices-section">出发前必看</a>
         <a href="#map-section">路线地图</a>
         <a href="#itinerary-section">每日行程</a>
         <a href="#departure-section">1/2 分批返程</a>
         <a href="#shopping-section">品牌清单</a>
+        <a href="#unverified-section">待核对</a>
         <a href="#checklist-section">行前与术后清单</a>
       </nav>
     </div>
@@ -68,6 +70,20 @@
       </article>
     </section>
 
+    <!-- Verified Corrections & Warnings Banner -->
+    <section id="notices-section" class="section" style="padding-bottom: 12px;">
+      <div class="notices-card">
+        <div class="notices-head">
+          <div>
+            <div class="section-kicker" style="color:#b91c1c;">Pre-Departure Verified Updates</div>
+            <h2 class="section-title" style="font-size:1.35rem;">出发前必看：已核实的更正与提醒（8 项重点）</h2>
+          </div>
+          <a class="btn-outline" href="#unverified-section">查看汉南闭店 &amp; 23 处待核对清单 ↓</a>
+        </div>
+        <div id="notices-grid" class="notice-grid"></div>
+      </div>
+    </section>
+
     <!-- Interactive Route Map Section -->
     <section id="map-section" class="section">
       <div class="section-header">
@@ -111,6 +127,8 @@
               <span class="legend-item"><span class="legend-line" style="background:#1d7874"></span>Day 3 · 1/1</span>
               <span class="legend-item"><span class="legend-line" style="background:#2563eb"></span>Day 4 · 1/2</span>
               <span class="legend-item"><span class="cat-dot" style="background:#161b26"></span>民宿锚点</span>
+              <span class="legend-item"><span class="cat-dot" style="background:#6b7280"></span>灰色图钉 = 位置待核对 (23)</span>
+              <span class="legend-item"><span class="cat-dot" style="background:#dc2626"></span>红标 = 1/1 闭店风险 (4)</span>
             </div>
           </div>
         </div>
@@ -145,8 +163,8 @@
           <p>务必提前 3 小时到航站楼，先在自助退税机（Tax Refund Kiosk）刷护照 + 皮肤科及购物退税单；市内买的 &gt;100ml 香水/身体乳务必放托运行李。</p>
         </div>
         <div class="airport-step">
-          <strong>Step 2 · 核对 T1 vs T2 航站楼</strong>
-          <p>线上免税店下单时，三批人务必各自填写<strong>本人 1/2 航班号与实际航站楼</strong>，不能跨航站楼提货；12:30 起飞 2 人务必在 1/1 晚结账完毕。</p>
+          <strong>Step 2 · 核对 T1/T2 与截单时限</strong>
+          <p>线上免税一般须<strong>起飞前 24–48 小时</strong>下单（12:30 批建议 12/31 前锁货；仅乐天 Same Day Pickup / 新罗 3시간전샵 支持起飞前 3 小时下单）。三批务必核对本人 T1/T2 航站楼。</p>
         </div>
         <div class="airport-step">
           <strong>Step 3 · 禁区内领现金与提货</strong>
@@ -166,6 +184,27 @@
       </div>
       <div id="shopping-tabs" class="shopping-tabs"></div>
       <div id="shopping-panel" class="shopping-panel"></div>
+    </section>
+
+    <!-- Unverified & Closed Stores Section -->
+    <section id="unverified-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Verification &amp; Street Check</div>
+          <h2 class="section-title">待核对位置与汉南洞已闭店 / 无此店清单</h2>
+          <p class="section-desc">以下 4 家汉南品牌已从地图移除；下方 23 处灰色图钉仅有街区大致坐标，到附近请用韩文名在 Naver Map 确认门牌。</p>
+        </div>
+      </div>
+      <div class="unverified-grid">
+        <div class="unverified-card">
+          <h3>🚫 汉南洞不存在 / 已闭店品牌（4 家 · 不在汉南地图钉点）</h3>
+          <div id="closed-hannam-list" class="closed-list"></div>
+        </div>
+        <div class="unverified-card">
+          <h3>📍 灰色图钉：位置待核对点位汇总（共 23 处）</h3>
+          <div id="approx-places-list" class="approx-list"></div>
+        </div>
+      </div>
     </section>
 
     <!-- Interactive Checklist -->

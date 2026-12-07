@@ -579,6 +579,218 @@ a {
   background: #161b26;
 }
 
+.pin-bubble.approx {
+  background: #6b7280 !important;
+  border: 2px dashed #ffffff;
+}
+
+.pin-bubble.nyd-risk {
+  box-shadow: 0 0 0 3px #dc2626, 0 4px 10px rgba(220, 38, 38, 0.45);
+}
+
+/* Pre-departure Verified Notices Banner */
+.notices-card {
+  background: #fffaf5;
+  border: 1.5px solid #f59e0b;
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.notices-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.notice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.notice-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid #f59e0b;
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+
+.notice-item.level-danger {
+  border-left-color: #dc2626;
+  background: #fff8f8;
+}
+
+.notice-item.level-info {
+  border-left-color: var(--teal);
+}
+
+.notice-item.level-muted {
+  border-left-color: #6b7280;
+  background: #f9fafb;
+}
+
+.notice-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  margin-bottom: 4px;
+}
+
+.notice-item.level-danger .notice-tag {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.notice-item.level-info .notice-tag {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.notice-item.level-muted .notice-tag {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.notice-item h4 {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.notice-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* Badges & Risk Highlights */
+.badge-risk {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #dc2626;
+  color: #fff;
+}
+
+.badge-approx {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #6b7280;
+  color: #fff;
+}
+
+.place-item.nyd-risk {
+  border-left: 4px solid #dc2626;
+  background: #fff9f9;
+}
+
+.brand-pill.nyd-risk {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* Unverified & Closed Stores Section */
+.unverified-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 16px;
+}
+
+.unverified-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.unverified-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+}
+
+.closed-item {
+  border: 1px solid #fecaca;
+  background: #fff9f9;
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+
+.closed-item h4 {
+  margin: 0 0 3px;
+  font-size: 0.92rem;
+  color: #991b1b;
+}
+
+.closed-status {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #dc2626;
+  margin-bottom: 4px;
+}
+
+.closed-item p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: #475569;
+}
+
+.approx-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 9px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.approx-chip {
+  border: 1px solid var(--line);
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.8rem;
+}
+
+.approx-chip strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.approx-chip .kr {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+}
+
+.approx-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .unverified-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .pin-bubble:hover {
   transform: scale(1.16);
 }

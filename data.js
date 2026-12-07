@@ -10,6 +10,84 @@ window.SEOUL_DATA = (() => {
     clinic: { label: "皮肤科·景点·美发", color: "#0f766e", short: "体验" }
   };
 
+  const VERIFIED_NOTICES = [
+    {
+      tag: "地址更正",
+      level: "warn",
+      title: "阿迪达斯明洞旗舰店地址已更正",
+      text: "实际地址为 명동8길 27（M-Plaza），不是行程原文写的 명동8나길 20，地图坐标已同步校准。"
+    },
+    {
+      tag: "2026-12-06 核实",
+      level: "danger",
+      title: "汉南洞 4 家店不存在或已闭店",
+      text: "Stand Oil、PESADE、CAYL、Wooyoungmi 在汉南洞均不存在或已闭店，已移至「待核对」专区，不在汉南洞地图钉点（Stand Oil 旗舰店在圣水洞）。"
+    },
+    {
+      tag: "门店更正",
+      level: "info",
+      title: "Alo 汉南为 1F + B1、无咖啡区",
+      text: "4 层独栋带咖啡区的是 Alo 岛山店（江南）；Alo 汉南为 1F + B1 无咖啡区，地图与列表已按更正后呈现。"
+    },
+    {
+      tag: "预约更正",
+      level: "warn",
+      title: "延世路官方微信是 Yonseiro_Clinic",
+      text: "不是 Yonseiro！请务必认准官方微信号 Yonseiro_Clinic 或 WhatsApp +82-10-9509-7014 联系预约。"
+    },
+    {
+      tag: "时间预警",
+      level: "danger",
+      title: "1/1 延世路 4 人时间可能不够（约需 6 小时）",
+      text: "原留 10:00–14:30 偏紧，4 人实际约需 6 小时（至 16:00–18:00），午饭、景福宫（16:00 截入）与汉南洞可能受影响，务必提前向诊所确认能否并行。"
+    },
+    {
+      tag: "免税截止",
+      level: "danger",
+      title: "线上免税店请提前锁货（普通 24–48h 截单 / 专柜 3h）",
+      text: "普通商品/仓位常须起飞前 24–48 小时下单（1/2 12:30 航班别拖到 1/1 晚再买）；仅乐天 Same Day Pickup 与新罗 3시간전샵 商品支持起飞前 3 小时下单，请务必在 App 录入航班号确认。"
+    },
+    {
+      tag: "1/1 闭店标红",
+      level: "danger",
+      title: "汉南 4 家标红品牌元旦有闭店风险",
+      text: "Mardi Mercredi、OPEN YY、Nonfiction、BORNTOSTANDOUT 四家已在列表中标红，1/1 出发前务必在 Naver Map 核对营业状态。"
+    },
+    {
+      tag: "图钉说明",
+      level: "muted",
+      title: "灰色图钉 = 位置待核对（共 23 处）",
+      text: "地图上灰色虚线框图钉仅有街区大致定位，到了附近请直接点击弹窗「Naver Map ↗」或复制韩文名再确认具体门牌。"
+    }
+  ];
+
+  const UNVERIFIED_CLOSED_HANNAM = [
+    {
+      name: "Stand Oil（汉南点已移除）",
+      kr: "스탠드오일",
+      status: "汉南洞无此店（2026-12-06 核实）",
+      note: "实体旗舰店位于圣水洞 연무장11길 19（已保留在 Day 2 圣水洞路线中），汉南洞不钉点。"
+    },
+    {
+      name: "PESADE 汉南",
+      kr: "페사드 한남",
+      status: "闭店/待核对（2026-12-06 核实）",
+      note: "官网原址为 이태원로49길 16，按 12/6 核实存在闭店/位置变动情况，已从汉南洞地图移除。"
+    },
+    {
+      name: "CAYL 汉南",
+      kr: "케일",
+      status: "汉南无独立直营店（2026-12-06 核实）",
+      note: "汉南无独立直营门店（仅在买手店 BEAKER 汉南 이태원로 241 等寄售），已从汉南单独钉点移出。"
+    },
+    {
+      name: "Wooyoungmi 汉南",
+      kr: "우영미 한남",
+      status: "汉南洞无此店（2026-12-06 核实）",
+      note: "汉南洞无店（韩国首家独栋旗舰位于相邻梨泰院 이태원로27길 34-1），已从汉南洞地图移除。"
+    }
+  ];
+
   const DAY_META = [
     { id: "all", label: "全部 4 天路线", color: "#1b2845" },
     { id: "1", label: "Day 1 · 12/30 落地", color: "#8b5cf6" },
@@ -21,7 +99,7 @@ window.SEOUL_DATA = (() => {
   const DISTRICTS = [
     { id: "seoul", label: "首尔全景", center: [37.548, 126.978], zoom: 12 },
     { id: "seongsu", label: "圣水洞 (14店)", center: [37.5427, 127.0558], zoom: 16 },
-    { id: "hannam", label: "汉南洞 (19店)", center: [37.5364, 127.0022], zoom: 16 },
+    { id: "hannam", label: "汉南洞 (16店)", center: [37.5364, 127.0022], zoom: 16 },
     { id: "myeongdong", label: "明洞 + 乙支路", center: [37.5646, 126.9885], zoom: 15 },
     { id: "jongno", label: "景福宫 + 西村 + 新罗", center: [37.5715, 126.9865], zoom: 14 },
     { id: "hongdae", label: "麻浦 + 弘大 + 望远 + 合井", center: [37.5578, 126.9165], zoom: 14 },
@@ -88,6 +166,7 @@ window.SEOUL_DATA = (() => {
       days: ["1"],
       seq: "1C",
       major: false,
+      approx: true,
       category: "food",
       district: "hongdae",
       time: "12/30 · 22:30–24:00（24h）",
@@ -118,6 +197,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.55885,
       lng: 126.92312,
       days: ["2"],
+      approx: true,
       category: "clinic",
       district: "hongdae",
       time: "12/31 · 09:30 备选",
@@ -133,6 +213,7 @@ window.SEOUL_DATA = (() => {
       days: ["2"],
       seq: "1+",
       major: false,
+      approx: true,
       category: "food",
       district: "hongdae",
       time: "12/31 · 09:30–10:15（其余4人）",
@@ -159,6 +240,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.56124,
       lng: 126.92554,
       days: ["2"],
+      approx: true,
       category: "food",
       district: "hongdae",
       time: "12/31 · 09:30–10:15（其余4人）",
@@ -271,10 +353,11 @@ window.SEOUL_DATA = (() => {
       lat: 37.54215,
       lng: 127.05545,
       days: ["2"],
+      approx: true,
       category: "menswear",
       district: "seongsu",
       time: "12/31 · 圣水主街",
-      desc: "松弛感周末男装与**对大头围/方圆脸最友好的低饱和棒球帽**、撞色针织衫必买。"
+      desc: "松弛感周末男装与对大头围/方圆脸最友好的低饱和棒球帽、撞色针织衫必买。"
     },
     {
       id: "coor-seongsu",
@@ -284,6 +367,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.54336,
       lng: 127.05732,
       days: ["2"],
+      approx: true,
       category: "menswear",
       district: "seongsu",
       time: "12/31 · 圣水",
@@ -297,6 +381,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.54274,
       lng: 127.05692,
       days: ["2"],
+      approx: true,
       category: "menswear",
       district: "seongsu",
       time: "12/31 · 圣水",
@@ -310,6 +395,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.54356,
       lng: 127.05482,
       days: ["2"],
+      approx: true,
       category: "womens",
       district: "seongsu",
       time: "12/31 · 圣水",
@@ -326,7 +412,7 @@ window.SEOUL_DATA = (() => {
       category: "womens",
       district: "seongsu",
       time: "12/31 · 圣水（实店在此！）",
-      desc: "演武场 11 街 19！注意 Stand Oil 旗舰店在圣水洞（非汉南洞），必试 Butter 奶油包与 Chubby Bag。"
+      desc: "演武场 11 街 19！经 2026-12-06 核实 Stand Oil 在汉南洞无店，旗舰店在此圣水洞！必试 Butter 奶油包与 Chubby Bag。"
     },
     {
       id: "adidas-seongsu",
@@ -339,7 +425,7 @@ window.SEOUL_DATA = (() => {
       category: "womens",
       district: "seongsu",
       time: "12/31 · 演武场路 32",
-      desc: "看 Samba / Gazelle 热门配色与圣水城市限定服饰（晚间明洞旗舰店再做 DIY 徽章定制）。"
+      desc: "看 Samba / Gazelle 热门配色与圣水城市限定服饰（晚间明洞 M-Plaza 旗舰店再做 DIY 徽章定制）。"
     },
     {
       id: "blue-elephant-seongsu",
@@ -349,6 +435,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.54242,
       lng: 127.05408,
       days: ["2"],
+      approx: true,
       category: "eyewear",
       district: "seongsu",
       time: "12/31 · 圣水",
@@ -362,6 +449,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.54205,
       lng: 127.05582,
       days: ["2"],
+      approx: true,
       category: "womens",
       district: "seongsu",
       time: "12/31 · 圣水",
@@ -390,6 +478,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.54192,
       lng: 127.05355,
       days: ["2"],
+      approx: true,
       category: "perfume",
       district: "seongsu",
       time: "12/31 · 圣水",
@@ -440,7 +529,7 @@ window.SEOUL_DATA = (() => {
       category: "perfume",
       district: "myeongdong",
       time: "12/31 · 17:35–19:45（20:00闭店）",
-      desc: "一进明洞先看新世界巨幕跨年灯光秀！百货看年末清仓与 Carin，免税店试大牌沙龙香后直接在 App 下单。"
+      desc: "一进明洞先看新世界巨幕跨年灯光秀！百货看年末清仓与 Carin，免税店试大牌沙龙香后请在 12/31 当晚 App 下单锁货（注意一般须起飞前 48h 下单）。"
     },
     {
       id: "lotte-main",
@@ -455,20 +544,21 @@ window.SEOUL_DATA = (() => {
       category: "perfume",
       district: "myeongdong",
       time: "12/31 · 17:35–19:45（20:00闭店）",
-      desc: "10F 免税店买 Gentle Monster 全城最便宜（HER/HEIZER/Titanium）；Le Labo/Byredo/Diptyque 专柜试香后线上 App 5–7 折下单！百货顺逛 Alo 专柜、Marithé、EMIS 与北面韩国限定白标。"
+      desc: "10F 免税店买 Gentle Monster 全城最便宜；试香后当晚在 App 下单（1/2 12:30 批 48h 内会截止；乐天 Same Day Pickup 商品可起飞前 3h 下单）。百货顺逛 Alo 专柜、Marithé、EMIS 与北面韩国白标。"
     },
     {
       id: "adidas-myeongdong",
-      name: "Adidas 明洞品牌旗舰店（DIY定制）",
-      en: "Adidas Brand Flagship Seoul",
+      name: "Adidas 明洞品牌旗舰店（M-Plaza DIY）",
+      en: "Adidas Brand Flagship Seoul (M-Plaza)",
       kr: "아디다스 브랜드 플래그십 서울",
-      lat: 37.56139,
-      lng: 126.98404,
+      searchKr: "서울 중구 명동8길 27",
+      lat: 37.56254,
+      lng: 126.98517,
       days: ["2"],
       category: "womens",
       district: "myeongdong",
-      time: "12/31 · 19:00 前后",
-      desc: "明洞 8 那街 20。进店问当天“Made For You”首尔限定徽章 DIY 定制名额，可定制卫衣/T恤/鸭舌帽/帆布包。"
+      time: "12/31 · 19:00 前后（已更正地址）",
+      desc: "已核实更正：实际位于 명동8길 27（M-Plaza），不是明洞 8 那街 20！进店问当天“Made For You”首尔限定徽章 DIY 定制名额，可定制卫衣/T恤/鸭舌帽/帆布包。"
     },
     {
       id: "davich-myeongdong",
@@ -478,6 +568,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.56245,
       lng: 126.98322,
       days: ["2"],
+      approx: true,
       category: "eyewear",
       district: "myeongdong",
       time: "12/31 · 按需",
@@ -493,6 +584,7 @@ window.SEOUL_DATA = (() => {
       days: ["2"],
       seq: "6A",
       major: true,
+      approx: true,
       category: "food",
       district: "myeongdong",
       time: "12/31 · 20:00–22:00（唯一烤肉夜）",
@@ -523,6 +615,7 @@ window.SEOUL_DATA = (() => {
       days: ["2"],
       seq: "6C",
       major: false,
+      approx: true,
       category: "food",
       district: "myeongdong",
       time: "12/31 · 20:00–22:00（最体面）",
@@ -560,7 +653,7 @@ window.SEOUL_DATA = (() => {
     // === DAY 3: 1/1 SKIN CLINIC + SEONCHON + PALACE + SHILLA + HANNAM ===
     {
       id: "yonseiro-clinic",
-      name: "延世路皮肤科（4人元旦专场）",
+      name: "延世路皮肤科（4人元旦专场 · 预留至16-18点）",
       en: "Yonseiro Clinic Gwanghwamun",
       kr: "연세로의료의원",
       lat: 37.57259,
@@ -570,8 +663,8 @@ window.SEOUL_DATA = (() => {
       major: true,
       category: "clinic",
       district: "jongno",
-      time: "1/1 · 10:00–14:30（4人）",
-      desc: "钟路区三峰路 57 号湖水大厦（1/1 元旦正常营业！）。1对1 专门医面诊 + 清醒表麻敷足 45–50 分钟（替尔泊肽禁睡麻）+ 美版超声刀2代 + Potenza CP-TIP 乔雅露蓝瓶 + LDM + 退税单。微信 Yonseiro。"
+      time: "1/1 · 10:00 开始（4人实际约需6小时）",
+      desc: "钟路区三峰路 57 号湖水大厦（1/1 元旦营业）。官方微信已更正为 Yonseiro_Clinic（非 Yonseiro），WhatsApp +82-10-9509-7014。⚠️ 4 人同时做表麻+超声刀2代+Potenza+LDM+退税实际约需 6 小时（至 16:00–18:00），务必提前向诊所确认能否并行，并做好午饭/景福宫/汉南压缩预案！"
     },
     {
       id: "granhand-seochon",
@@ -613,8 +706,8 @@ window.SEOUL_DATA = (() => {
       major: true,
       category: "food",
       district: "jongno",
-      time: "1/1 · 14:30–15:20",
-      desc: "景福宫旁韩屋经典，浓郁坚果参鸡汤，不辣无油烟对皮肤科术后极友好！吃完步行 5 分钟即到景福宫大门。"
+      time: "1/1 · 视皮肤科结束时间调整",
+      desc: "景福宫旁韩屋经典，浓郁坚果参鸡汤，不辣无油烟对皮肤科术后极友好！若延世路下午较晚结束，可先让西村同行者或分批就近用餐。"
     },
     {
       id: "jangsu-samgyetang",
@@ -624,9 +717,10 @@ window.SEOUL_DATA = (() => {
       lat: 37.56465,
       lng: 126.97560,
       days: ["3"],
+      approx: true,
       category: "food",
       district: "jongno",
-      time: "1/1 · 14:30 备选午餐",
+      time: "1/1 · 备选午餐",
       desc: "光化门附近老字号，汤清鲜美不腻；同区米其林酱蟹备选大瓦房酱蟹（큰기와집，北村入口）。"
     },
     {
@@ -637,9 +731,10 @@ window.SEOUL_DATA = (() => {
       lat: 37.57985,
       lng: 126.98150,
       days: ["3"],
+      approx: true,
       category: "food",
       district: "jongno",
-      time: "1/1 · 14:30 备选午餐",
+      time: "1/1 · 备选午餐",
       desc: "北村入口米其林一星酱蟹，膏满鲜甜不死咸，无热气无辣适合术后。"
     },
     {
@@ -654,8 +749,8 @@ window.SEOUL_DATA = (() => {
       major: true,
       category: "clinic",
       district: "jongno",
-      time: "1/1 · 15:25–16:05",
-      desc: "1/1 元旦正常开放（09:00–17:00，16:00 停止售票入场！）。走中轴线光化门→兴礼门→勤政殿→庆会楼 35 分钟打卡即出，4 人戴帽子口罩防风防晒。"
+      time: "1/1 · 15:25–16:05（视诊所进度）",
+      desc: "1/1 元旦正常开放（09:00–17:00，16:00 停止售票入场！）。若 4 人延世路拖至 16:00 后结束，则跳过入宫直接在光化门拍外观或直奔新罗免税店。"
     },
     {
       id: "shilla-duty-free",
@@ -669,15 +764,15 @@ window.SEOUL_DATA = (() => {
       major: true,
       category: "perfume",
       district: "jongno",
-      time: "1/1 · 16:20–17:20",
+      time: "1/1 · 16:20–17:20（营业至 20:00）",
       desc: "已核实全年无休，1/1 营业 09:30–20:00！卡在景福宫→汉南洞正中间零绕路。比明洞宽敞不挤；下出租车向司机要纸质小票，进 1F 服务台可兑代金券！"
     },
 
     // === DAY 3 LATE AFTERNOON: HANNAM-DONG DOWNHILL ===
     {
       id: "alo-hannam",
-      name: "Alo Yoga 汉南 4 层独栋旗舰店",
-      en: "Alo Hannam",
+      name: "Alo Yoga 汉南旗舰店（1F+B1 无咖啡）",
+      en: "Alo Hannam (1F + B1)",
       kr: "알로 한남",
       lat: 37.53864,
       lng: 127.00170,
@@ -686,8 +781,8 @@ window.SEOUL_DATA = (() => {
       major: true,
       category: "womens",
       district: "hannam",
-      time: "1/1 · 17:30（汉南顺坡起点）",
-      desc: "梨泰院路 260（汉江镇站旁），4 层独栋带咖啡区！必买 Airbrush/Airlift 紧身裤、Accolade 卫衣套装与云朵包，可退税。"
+      time: "1/1 · 汉南顺坡起点",
+      desc: "梨泰院路 260（汉江镇站旁）。已更正：汉南店为 1F + B1、无咖啡区（四层带咖啡的是岛山店）。必买 Airbrush/Airlift 紧身裤、Accolade 卫衣套装与云朵包，可退税。"
     },
     {
       id: "nonfiction-hannam",
@@ -697,23 +792,11 @@ window.SEOUL_DATA = (() => {
       lat: 37.53626,
       lng: 127.00034,
       days: ["3"],
+      nydRisk: true,
       category: "perfume",
       district: "hannam",
-      time: "1/1 · 汉南香氛街",
-      desc: "梨泰院路 242。必试 Gentle Night、Santal Cream，护手霜与沐浴露性价比超高！"
-    },
-    {
-      id: "pesade-hannam",
-      name: "PESADE 汉南香氛",
-      en: "PESADE Hannam",
-      kr: "페사드 한남",
-      lat: 37.53668,
-      lng: 127.00075,
-      days: ["3"],
-      category: "perfume",
-      district: "hannam",
-      time: "1/1 · 汉南香氛街",
-      desc: "高颜值知识分子香氛品牌，推荐清冷木质茶香 Mid-Summer。"
+      time: "1/1 · ⚠️ 1/1 闭店风险·出发前核对",
+      desc: "梨泰院路 242。⚠️ 元旦闭店风险较高，出发前务必在 Naver Map 核对营业状态！必试 Gentle Night、Santal Cream 与护手霜沐浴露。"
     },
     {
       id: "borntostandout-hannam",
@@ -723,10 +806,11 @@ window.SEOUL_DATA = (() => {
       lat: 37.53612,
       lng: 127.00142,
       days: ["3"],
+      nydRisk: true,
       category: "perfume",
       district: "hannam",
-      time: "1/1 · 汉南香氛街",
-      desc: "必试断货王 Dirty Rice（脏米奶木香），留香天花板不撞香，切忌盲买重口款务必现场试喷。"
+      time: "1/1 · ⚠️ 1/1 闭店风险·出发前核对",
+      desc: "⚠️ 元旦闭店风险较高，出发前务必在 Naver Map 核对！必试 Dirty Rice（脏米奶木香），留香天花板不撞香。"
     },
     {
       id: "tamburins-hannam",
@@ -736,6 +820,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.53785,
       lng: 127.00112,
       days: ["3"],
+      approx: true,
       category: "perfume",
       district: "hannam",
       time: "1/1 · 汉南",
@@ -749,10 +834,11 @@ window.SEOUL_DATA = (() => {
       lat: 37.53562,
       lng: 127.00067,
       days: ["3"],
+      nydRisk: true,
       category: "womens",
       district: "hannam",
-      time: "1/1 · 梨泰院路54街 58",
-      desc: "韩国小雏菊总店，款式与尺码全首尔最齐，周边还有童装、运动线与咖啡店。"
+      time: "1/1 · ⚠️ 1/1 闭店风险·出发前核对",
+      desc: "梨泰院路54街 58。⚠️ 元旦闭店风险较高，出发前务必在 Naver Map 确认营业！韩国小雏菊总店，款式与尺码全首尔最齐。"
     },
     {
       id: "depound-hannam",
@@ -775,6 +861,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.53588,
       lng: 127.00195,
       days: ["3"],
+      approx: true,
       category: "womens",
       district: "hannam",
       time: "1/1 · 汉南",
@@ -788,10 +875,12 @@ window.SEOUL_DATA = (() => {
       lat: 37.53545,
       lng: 127.00285,
       days: ["3"],
+      nydRisk: true,
+      approx: true,
       category: "womens",
       district: "hannam",
-      time: "1/1 · 汉南",
-      desc: "设计师解构风工装牛仔裤、帽子与高街女孩必备单品。"
+      time: "1/1 · ⚠️ 1/1 闭店风险·出发前核对",
+      desc: "⚠️ 元旦闭店风险较高，出发前务必在 Naver Map 确认营业！设计师解构风工装牛仔裤、帽子与高街女孩必备单品。"
     },
     {
       id: "emis-hannam",
@@ -801,6 +890,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.53595,
       lng: 127.00248,
       days: ["3"],
+      approx: true,
       category: "eyewear",
       district: "hannam",
       time: "1/1 · 汉南",
@@ -814,6 +904,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.53642,
       lng: 127.00215,
       days: ["3"],
+      approx: true,
       category: "eyewear",
       district: "hannam",
       time: "1/1 · 汉南",
@@ -827,6 +918,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.53495,
       lng: 127.00168,
       days: ["3"],
+      approx: true,
       category: "eyewear",
       district: "hannam",
       time: "1/1 · 汉南",
@@ -872,32 +964,6 @@ window.SEOUL_DATA = (() => {
       desc: "韩国顶级高质感男女设计师品牌，剪裁极简利落不浮夸。"
     },
     {
-      id: "wooyoungmi-hannam",
-      name: "Wooyoungmi 汉南",
-      en: "WOOYOUNGMI Hannam",
-      kr: "우영미 한남",
-      lat: 37.53698,
-      lng: 127.00192,
-      days: ["3"],
-      category: "menswear",
-      district: "hannam",
-      time: "1/1 · 汉南",
-      desc: "巴黎时装周韩国顶流男装，背影 Logo 卫衣与休闲外搭经典必逛。"
-    },
-    {
-      id: "cayl-hannam",
-      name: "CAYL / 山系买手店（汉南·圣水）",
-      en: "CAYL & Outdoor Select",
-      kr: "케일",
-      lat: 37.53745,
-      lng: 127.00275,
-      days: ["3"],
-      category: "menswear",
-      district: "hannam",
-      time: "1/1 · 汉南（出征前核对 Naver）",
-      desc: "韩国本土顶流山系户外 Gorpcore 品牌，轻量化登山包、防泼水尼龙裤与速干 Tee。"
-    },
-    {
       id: "mccoys-unpage",
       name: "McCoy's / Unpage 汉南歇脚咖啡",
       en: "McCoy's & Unpage Hannam",
@@ -905,6 +971,7 @@ window.SEOUL_DATA = (() => {
       lat: 37.53615,
       lng: 127.00365,
       days: ["3"],
+      approx: true,
       category: "food",
       district: "hannam",
       time: "1/1 · 随时歇脚",
@@ -1129,7 +1196,7 @@ window.SEOUL_DATA = (() => {
       day: "2",
       dateLabel: "Day 2 · 12 月 31 日（周四·非元旦工作日）",
       title: "弘大剪发/延南早咖啡 → 江南 Goyard → 圣水洞 3h → 汝矣岛日落泡面 → 明洞+跨年烤肉",
-      logic: "全部百货与街区店在 12/31 正常营业且有年末折扣。清晨 1+4 双线后直冲江南碰 Goyard 狗牙包，午后连逛圣水 3 小时买齐男女装与 Olive Young N，16:00 赶在 17:15 日落亮灯吃汉江泡面，17:35 明洞免税+灯光秀+DIY，20:00 乙支路唯一烤肉大餐接跨年。",
+      logic: "全部百货与街区店在 12/31 正常营业且有年末折扣。清晨 1+4 双线后直冲江南碰 Goyard 狗牙包，午后连逛圣水 3 小时买齐男女装与 Olive Young N，16:00 赶在 17:15 日落亮灯吃汉江泡面，17:35 明洞免税+灯光秀+M-Plaza DIY，20:00 乙支路唯一烤肉大餐接跨年。",
       image: "assets/seongsu-street.svg",
       districtZoom: "seongsu",
       slots: [
@@ -1155,7 +1222,7 @@ window.SEOUL_DATA = (() => {
           transit: "过圣水大桥仅 12–15 分钟（约 8,000–10,000₩）",
           title: "圣水洞 3 小时一条线买齐男女装 / 潮框 / Olive Young N",
           text: "沿演武场路顺走不走回头路：Musinsa 大林仓库与基础馆 → EQL → SATUR / COOR / Yeseyesee / Matin Kim / Stand Oil（实店在圣水！）→ Adidas 三叶草 → Blue Elephant 蓝象眼镜 → NYUNYU → Olive Young N 圣水（5 层最大，买齐 1/1 术后修护与护肤品），顺手啃自然岛盐面包。",
-          placeIds: ["musinsa-standard-seongsu", "musinsa-daerim", "eql-seongsu", "satur-seongsu", "coor-seongsu", "matin-kim-seongsu", "stand-oil-seongsu", "adidas-seongsu", "blue-elephant-seongsu", "nyunyu-seongsu", "oliveyoung-n-seongsu", "tamburins-seongsu", "jayeondo-salt-bread"]
+          placeIds: ["musinsa-standard-seongsu", "musinsa-daerim", "eql-seongsu", "satur-seongsu", "coor-seongsu", "yeseyesee-seongsu", "matin-kim-seongsu", "stand-oil-seongsu", "adidas-seongsu", "blue-elephant-seongsu", "nyunyu-seongsu", "oliveyoung-n-seongsu", "tamburins-seongsu", "jayeondo-salt-bread"]
         },
         {
           time: "16:00–17:15",
@@ -1169,9 +1236,10 @@ window.SEOUL_DATA = (() => {
         {
           time: "17:35–19:45",
           transit: "汝矣岛叫车至明洞约 20 分钟；明洞商圈内全步行",
-          title: "明洞免税店（20:00闭店）+ 新世界灯光秀 + Adidas DIY",
+          title: "明洞免税店（20:00闭店）+ 新世界灯光秀 + Adidas M-Plaza DIY",
           imageInline: "assets/myeongdong-nye.svg",
-          text: "先看新世界百货巨幕灯光秀！进乐天免税 10F / 新世界免税买全城最便宜的 Gentle Monster，试喷 Le Labo/Byredo/Diptyque 后直接打开线上免税店 App 5–7 折下单（1/2 机场提货），并逛乐天 Alo 专柜、Marithé、北面韩国白标与 Adidas 明洞店做 Made For You 首尔徽章定制。",
+          text: "先看新世界百货巨幕灯光秀！进乐天免税 10F / 新世界免税买全城最便宜的 Gentle Monster，试喷 Le Labo/Byredo/Diptyque 后请当晚直接在 App 下单锁货；并逛乐天 Alo 专柜、Marithé、北面韩国白标与 Adidas 明洞店（명동8길 27 M-Plaza）做 Made For You 首尔徽章定制。",
+          warn: "线上免税下单时限提醒：一般须起飞前 48 小时完成下单！1/2 中午 12:30 起飞的 2 人务必在今晚（12/31）结清；仅乐天 Same Day Pickup 商品支持起飞前 3 小时下单。",
           placeIds: ["shinsegae-main", "lotte-main", "adidas-myeongdong", "davich-myeongdong"]
         },
         {
@@ -1195,54 +1263,56 @@ window.SEOUL_DATA = (() => {
       day: "3",
       dateLabel: "Day 3 · 1 月 1 日（周五·韩国元旦 신정）",
       title: "10:00 皮肤科 4+1 双线 → 参鸡汤 → 景福宫 → 新罗免税店 → 汉南洞顺坡 → 术后清淡晚餐",
-      logic: "全面核实 1/1 营业地点：延世路皮肤科（4 人）与西村北村（1 人）同片区零浪费；下午汇合吃暖胃参鸡汤，赶 16:00 前进景福宫中轴线，再顺南山隧道直奔全年无休的新罗免税店首尔店与汉南洞顺坡。",
+      logic: "全面核实 1/1 营业地点：延世路皮肤科（4 人）与西村北村（1 人）同片区零浪费；⚠️ 4 人皮肤科实际约需 6 小时（至 16:00–18:00），请提前确认能否并行，并根据结束时间灵活调整参鸡汤、景福宫（16:00 截入）与汉南洞顺坡顺序。",
       image: "assets/gyeongbokgung-winter.svg",
       districtZoom: "jongno",
       slots: [
         {
-          time: "10:00–14:30",
+          time: "10:00–16:00/18:00",
           transit: "麻浦出发叫 Venti / 2 辆车约 25 分钟（元旦上午不堵车）",
           title: "【双线并行】4 人延世路皮肤科 + 1 人西村香氛与北村三清洞",
           dualTrack: [
-            { who: "💉 皮肤科 4 人组", what: "延世路皮肤科（연세로의료의원，1/1 营业）。1 对 1 面诊 + 清醒表麻敷足 45–50 分钟 + 美版超声刀 2 代 + Potenza 乔雅露蓝瓶 + LDM + 开退税单。" },
+            { who: "💉 皮肤科 4 人组（官方微信 Yonseiro_Clinic）", what: "延世路皮肤科（연세로의료의원，1/1 营业）。1 对 1 面诊 + 清醒表麻 45–50 分钟 + 美版超声刀 2 代 + Potenza 乔雅露蓝瓶 + LDM + 退税单。" },
             { who: "🌿 自由慢逛 1 人", what: "步行逛西村 GRANHAND（免费印名字麻布香包必买）→ 北村韩屋村 → 三清洞暖和咖啡馆；避开排 1 小时的益善洞。" }
           ],
+          warn: "重要时间预警：4 人 10:00–14:30 窗口偏紧，实际可能需约 6 小时（至 16:00–18:00）！务必提前加微信 Yonseiro_Clinic（WhatsApp +82-10-9509-7014）确认 4 人能否并行施术，避免大幅挤压午饭与汉南洞行程。",
           placeIds: ["yonseiro-clinic", "granhand-seochon", "bukchon-samcheong"]
         },
         {
-          time: "14:30–15:20",
+          time: "14:30 后视诊所进度",
           transit: "诊所步行或短途打车 5–10 分钟（4 人正好 1 辆普通车）",
           title: "五人汇合：术后友好暖胃午餐（不辣无油烟）",
-          text: "首选紧邻景福宫的土俗村参鸡汤（토속촌 삼계탕），或光化门长寿参鸡汤（장수삼계탕）、北村入口米其林大瓦房酱蟹（큰기와집）。",
+          text: "首选紧邻景福宫的土俗村参鸡汤（토속촌 삼계탕），或光化门长寿参鸡汤（장수삼계탕）、北村入口米其林大瓦房酱蟹（큰기와집）。若皮肤科至傍晚结束，可与晚餐合并直接去汉南或就近用餐。",
           placeIds: ["tosokchon", "jangsu-samgyetang", "keunkiwajip"]
         },
         {
           time: "15:25–16:05",
           transit: "从土俗村步行 5 分钟即达景福宫入口",
-          title: "景福宫中轴线快逛（16:00 停止入场！）",
-          warn: "硬性截止线：景福宫冬季 16:00 停止售票入场！走光化门→兴礼门→勤政殿→庆会楼 35 分钟打卡即出；若皮肤科拖过 15:50 则拍光化门外观后直接去新罗。",
+          title: "景福宫中轴线快逛（严格 16:00 停止入场！）",
+          warn: "硬性截止线：景福宫冬季 16:00 停止售票入场！走光化门→兴礼门→勤政殿→庆会楼 35 分钟打卡即出；若皮肤科拖过 15:50 则拍光化门外观后直接去新罗免税店。",
           placeIds: ["gyeongbokgung"]
         },
         {
           time: "16:20–17:20",
           transit: "景福宫叫 Venti / 2 辆车至新罗免税店约 12–15 分钟",
-          title: "线下逛新罗免税店首尔店（1/1 全年无休！）",
+          title: "线下逛新罗免税店首尔店（1/1 全年无休至 20:00）",
           text: "位置正好卡在景福宫与汉南洞中间，完全不走回头路！比明洞店宽敞好逛。下出租车前一定要向司机拿纸质小票，进 1F 服务台可兑换代金券！",
           placeIds: ["shilla-duty-free"]
         },
         {
           time: "17:30–19:30",
           transit: "新罗过南山隧道叫车直达 Alo 汉南仅约 8–10 分钟",
-          title: "汉南洞顺坡慢逛（Alo 独栋 + 女装 + 休闲男装 + 鸭舌帽 + 本土香氛）",
+          title: "汉南洞顺坡慢逛（已剔除 4 家不存在/闭店品牌，标红 4 家需核实）",
           imageInline: "assets/hannam-boutique.svg",
-          text: "从高处汉江镇站 Alo Yoga 4 层独栋顺坡往下逛（出门前 Naver Map 核对 1/1 营业状态）：Mardi / Depound / Grove / OPEN YY → Brown Yard / ADER ERROR / Recto / Wooyoungmi / CAYL → EMIS / R&R / Awesome Needs → NONFICTION / BORNTOSTANDOUT / PESADE / TAMBURINS → McCoy's / Unpage 喝咖啡。4 人戴好帽子口罩防风防晒！",
-          placeIds: ["alo-hannam", "nonfiction-hannam", "pesade-hannam", "borntostandout-hannam", "tamburins-hannam", "mardi-hannam", "depound-hannam", "grove-hannam", "open-yy-hannam", "emis-hannam", "rest-recreation-hannam", "awesome-needs-hannam", "brown-yard-hannam", "ader-error-hannam", "recto-hannam", "wooyoungmi-hannam", "cayl-hannam", "mccoys-unpage"]
+          text: "从汉江镇站 Alo 汉南（1F+B1 无咖啡）顺坡往下逛：Mardi Mercredi（标红） / Depound / Grove / OPEN YY（标红）→ Brown Yard / ADER ERROR / Recto → EMIS / R&R / Awesome Needs → NONFICTION（标红） / BORNTOSTANDOUT（标红） / TAMBURINS → McCoy's / Unpage。⚠️ Stand Oil、PESADE、CAYL、Wooyoungmi 经核实汉南无店/已闭店，已移至「待核对」。",
+          warn: "1/1 元旦闭店风险（已在下方标红）：Mardi Mercredi、OPEN YY、Nonfiction、BORNTOSTANDOUT 出发前务必先在 Naver Map 核对营业状态！",
+          placeIds: ["alo-hannam", "nonfiction-hannam", "borntostandout-hannam", "tamburins-hannam", "mardi-hannam", "depound-hannam", "grove-hannam", "open-yy-hannam", "emis-hannam", "rest-recreation-hannam", "awesome-needs-hannam", "brown-yard-hannam", "ader-error-hannam", "recto-hannam", "mccoys-unpage"]
         },
         {
           time: "19:30–20:45",
           transit: "汉南洞商圈步行即达；回民宿坐地铁 6 号线汉江镇站一线直达麻浦区厅站（25 分钟）",
           title: "术后友好收官晚餐：汉南明太鱼干汤 → 6 号线直达回民宿",
-          text: "强推汉南明太鱼干汤（한남북엇국），招牌清汤+煎牛肉饼零油烟极暖胃。回民宿后把线上免税店购物车全部结账（12:30 飞的 2 人务必今晚结清），>100ml 液体装箱托运，做好 4 人术后修护！",
+          text: "强推汉南明太鱼干汤（한남북엇국），招牌清汤+煎牛肉饼零油烟极暖胃。回民宿后把 >100ml 液体装箱托运，做好 4 人术后修护；线上免税店请记住一般须起飞前 48 小时下单，仅乐天 Same Day Pickup 商品支持起飞前 3 小时下单！",
           placeIds: ["hannam-bugeoguk", "verdi-stay"]
         }
       ]
@@ -1275,7 +1345,7 @@ window.SEOUL_DATA = (() => {
       bullets: [
         "07:45 起床洗漱，皮肤科术后涂足修护霜 + 温和防晒，随身带面霜小样应对机舱干燥。",
         "楼下 CU 买早餐后，步行至麻浦区厅站 7 号口乘 6011 路机场大巴（约 55 分，17,000₩/人）或叫 1 辆普通出租车（约 6.5–7.5 万₩）。",
-        "约 09:40 抵达仁川机场，留足时间扫退税单、托运与提货（线上免税务必在 1/1 晚结账完毕）。"
+        "⚠️ 线上免税店一般须起飞前 48 小时下单（12/31 中午即截止）！仅乐天 Same Day Pickup 商品支持起飞前 3 小时下单。"
       ],
       focusId: "bus-6011-mapo"
     },
@@ -1287,7 +1357,7 @@ window.SEOUL_DATA = (() => {
       bullets: [
         "多出 2.5 小时完整早晨（09:00–11:15），就在家门口零折腾！",
         "睡到 09:00 退房并将行李暂存麻浦区厅站或弘大站寄存柜，步行逛望远市场（망원시장）+ 望理团路（망리단길）：吃刀削面、炸鸡丁、鱼饼、可乐饼当早午餐。",
-        "11:15 在麻浦区厅站乘 6011 机场大巴或打 1 辆普通车赴仁川（约 55 分钟）。"
+        "11:15 在麻浦区厅站乘 6011 机场大巴或打 1 辆普通车赴仁川（约 55 分钟）；线上免税建议 12/31 晚前全部买齐。"
       ],
       focusId: "mangwon-market"
     },
@@ -1309,11 +1379,11 @@ window.SEOUL_DATA = (() => {
     {
       id: "menswear",
       label: "1. 休闲男装（不正式）",
-      intro: "全部围绕街头、山系机能与宽松日常，避开商务正装。",
+      intro: "全部围绕街头、山系机能与宽松日常，避开商务正装。（CAYL 与 Wooyoungmi 汉南店经核实不存在/已闭店，已移至待核对。）",
       items: [
         { name: "Thisisneverthat", kr: "디스이즈네버댓", desc: "美式复古街头：宽松 Logo 卫衣、连帽外套、重磅棉裤、水洗老帽。", where: "12/31 圣水/明洞 · 1/2 弘大", focusId: "thisisneverthat-hongdae" },
         { name: "San San Gear", kr: "산산기어", desc: "当红山系机能 Techwear：轻薄防风外套、立体剪裁机能工装裤、斜挎包。", where: "1/2 合井旗舰店（距民宿10分）", focusId: "san-san-gear-hapjeong" },
-        { name: "CAYL", kr: "케일", desc: "韩国本土顶流山系户外：轻量化登山包、防泼水尼龙裤、山系排汗 Tee。", where: "12/31 圣水 · 1/1 汉南买手店", focusId: "cayl-hannam" },
+        { name: "ADER ERROR / Recto / Brown Yard", kr: "아더에러 / 렉토 / 브라운야드", desc: "汉南洞核心仍在营的高质感男装：艺术廓形街头装、极简设计师剪裁与工装休闲。", where: "1/1 汉南洞顺坡路线", focusId: "ader-error-hannam" },
         { name: "SATUR / COOR / Yeseyesee", kr: "세터 / 쿠어 / 예스아이씨", desc: "撞色针织衫、极简剪裁轮廓男装、宽松拼色夹克与阔腿工装裤。", where: "12/31 圣水洞演武场路", focusId: "satur-seongsu" },
         { name: "The North Face White Label", kr: "노스페이스 화이트라벨", desc: "韩国限定白标（国内买不到）：限定羽绒服、抓绒外套、轻便斜挎包。", where: "12/31 明洞乐天百货（可退税）", focusId: "lotte-main" },
         { name: "Musinsa Standard", kr: "무신사 스탠다드", desc: "高性价比基础款：宽松神裤（牛仔/工装/卫裤）、重磅卫衣。", where: "12/31 圣水旗舰店", focusId: "musinsa-standard-seongsu" }
@@ -1322,14 +1392,14 @@ window.SEOUL_DATA = (() => {
     {
       id: "womens",
       label: "2. 女装 · 包袋 · Alo · Adidas · Goyard",
-      intro: "重点区分：Goyard 仅江南 3 店；Stand Oil 旗舰店在圣水；Alo 独栋在汉南。",
+      intro: "已更正：Alo 汉南为 1F+B1 无咖啡；Adidas 明洞地址为 명동8길 27 (M-Plaza)；Stand Oil 旗舰店在圣水洞。",
       items: [
         { name: "Goyard（狗牙包）", kr: "고야드", desc: "Saint Louis 托特、Hobo 流浪包、Anjou Mini；特殊色如盲盒。带实体护照退税约 6%–7%。", where: "12/31 江南 Galleria EAST 1F", focusId: "galleria-east" },
-        { name: "Alo Yoga", kr: "알로 요가", desc: "Airbrush / Airlift 紧身裤、Accolade 卫衣套装、云朵托特包；美式版型建议试穿。", where: "1/1 汉南 4 层独栋 · 12/31 乐天", focusId: "alo-hannam" },
-        { name: "Adidas 圣水 + 明洞 DIY", kr: "아디다스", desc: "圣水看 Samba/Gazelle 配色与城市限定；明洞做 Made For You 首尔徽章 DIY 定制。", where: "12/31 圣水 & 明洞双店", focusId: "adidas-myeongdong" },
+        { name: "Alo Yoga（汉南 1F+B1 无咖啡）", kr: "알로 한남", desc: "Airbrush / Airlift 紧身裤、Accolade 卫衣套装、云朵托特包；汉南店为 1F+B1 无咖啡区（4层带咖啡的是岛山店）。", where: "1/1 汉南 · 12/31 乐天", focusId: "alo-hannam" },
+        { name: "Adidas 圣水 + 明洞 M-Plaza DIY", kr: "아디다스 브랜드 플래그십 서울", desc: "圣水看 Samba/Gazelle 配色；明洞旗舰店（已更正地址 명동8길 27 M-Plaza）做 Made For You 首尔徽章 DIY 定制。", where: "12/31 圣水 & 明洞 M-Plaza", focusId: "adidas-myeongdong" },
         { name: "Matin Kim / NYUNYU", kr: "마뗑킴 / 뉴뉴", desc: "Matin Kim 金属铁牌抓皱包与针织冷帽；NYUNYU 1–2 万₩平价饰品发夹。", where: "12/31 圣水洞", focusId: "matin-kim-seongsu" },
-        { name: "Stand Oil", kr: "스탠드오일", desc: "Butter 奶油包、Chubby Bag（平价环保皮但质感极好，实体旗舰店在圣水洞）。", where: "12/31 圣水洞演武场11街", focusId: "stand-oil-seongsu" },
-        { name: "Mardi / Depound / Grove / OPEN YY", kr: "마르디 / 드파운드 / 그로브", desc: "小雏菊总店全色系、法式针织与帆布包、解构工装牛仔裤。", where: "1/1 汉南洞顺坡路线", focusId: "mardi-hannam" }
+        { name: "Stand Oil（实店在圣水）", kr: "스탠드오일 성수", desc: "Butter 奶油包、Chubby Bag（已核实汉南无此店，实体旗舰店在圣水演武场 11 街 19）。", where: "12/31 圣水洞演武场11街", focusId: "stand-oil-seongsu" },
+        { name: "Mardi / Depound / Grove / OPEN YY", kr: "마르디 / 드파운드 / 오픈와이와이", desc: "⚠️ 其中 Mardi Mercredi 与 OPEN YY 1/1 元旦有闭店风险，出发前务必先在 Naver Map 核实营业。", where: "1/1 汉南洞顺坡路线", focusId: "mardi-hannam" }
       ]
     },
     {
@@ -1368,12 +1438,12 @@ window.SEOUL_DATA = (() => {
     {
       id: "perfume",
       label: "6. 香水（大牌省钱 + 本土香氛伴手礼）",
-      intro: "国际大牌沙龙香去专柜试香后用线上免税店 App 5–7 折下单（1/2 机场提货）；韩国本土香氛均满 15,000₩ 可退税。",
+      intro: "⚠️ 线上免税店一般须起飞前 48 小时下单（仅乐天 Same Day Pickup 支持起飞前 3 小时），试香后尽快锁货！汉南 PESADE 已核实不存在/闭店已移除。",
       items: [
-        { name: "Le Labo / Byredo / Diptyque", kr: "롯데·신라면세점", desc: "专柜试香（Le Labo 33/29/13）→ 当场在乐天/新罗/新世界线上免税店 App 下单享 5–7 折（首尔限定 Citron 28 仅专柜原价有售）。", where: "12/31 明洞 · 1/1 新罗", focusId: "shilla-duty-free" },
+        { name: "Le Labo / Byredo / Diptyque", kr: "롯데·신라면세점", desc: "专柜试香后在 App 5–7 折下单（首尔限定 Citron 28 仅专柜原价有售）。1/2 12:30 飞的 2 人务必在 12/31 前下单以免超 48h 时限！", where: "12/31 明洞 · 1/1 新罗", focusId: "shilla-duty-free" },
         { name: "GRANHAND（西村）", kr: "그랑핸드 서촌", desc: "伴手礼性价比第一！必买可免费现场印名字的麻布挂袋香包，推 Marine Orchid、Susie Salmon。", where: "1/1 上午西村（1人代买全团）", focusId: "granhand-seochon" },
-        { name: "NONFICTION（汉南）", kr: "논픽션 한남", desc: "Gentle Night、Santal Cream；护手霜和沐浴露礼盒送人极体面。", where: "1/1 汉南香氛街", focusId: "nonfiction-hannam" },
-        { name: "BORNTOSTANDOUT / PESADE / TAMBURINS", kr: "본투스탠드아웃 / 페사드", desc: "Dirty Rice 脏米奶木香留香天花板；PESADE Mid-Summer 知识分子香；TAMBURINS 蛋形香水。", where: "1/1 汉南 · 12/31 圣水", focusId: "borntostandout-hannam" }
+        { name: "NONFICTION（汉南 · ⚠️ 元旦标红）", kr: "논픽션 한남", desc: "Gentle Night、Santal Cream 护手霜与沐浴露极体面；⚠️ 1/1 有闭店风险，出发前先查 Naver Map。", where: "1/1 汉南香氛街", focusId: "nonfiction-hannam" },
+        { name: "BORNTOSTANDOUT（⚠️ 标红） / TAMBURINS", kr: "본투스탠드아웃 / 탬버린즈", desc: "Dirty Rice 脏米奶木香留香天花板；⚠️ BORNTOSTANDOUT 1/1 有闭店风险需核实；TAMBURINS 圣水与汉南均可选购。", where: "1/1 汉南 · 12/31 圣水", focusId: "borntostandout-hannam" }
       ]
     },
     {
@@ -1392,7 +1462,7 @@ window.SEOUL_DATA = (() => {
     {
       title: "出发前立刻预订与 App（5 件事）",
       items: [
-        { id: "pre-1", text: "加微信 Yonseiro 锁定 1/1 10:00–10:30 四人皮肤科（确认中文翻译 & 不睡麻超刀+Potenza+LDM 含税价）" },
+        { id: "pre-1", text: "加官方微信 Yonseiro_Clinic（非 Yonseiro，WhatsApp +82-10-9509-7014）约 1/1 10:00 四人皮肤科，并确认能否并行施术（实际可能需约 6 小时至 16:00–18:00）" },
         { id: "pre-2", text: "Klook/KKday 或 IG DM 预约 12/31 09:30 弘大 JUNO HAIR / NaNalog（1 人剪发）" },
         { id: "pre-3", text: "预订 12/30 晚仁川接机 1 辆 9 座商务专车（5 人+5 箱直达 Verdi Stay）" },
         { id: "pre-4", text: "CatchTable Global 预订 12/31 20:00 良味屋/Obaltan 5 人跨年烤肉桌" },
@@ -1400,13 +1470,13 @@ window.SEOUL_DATA = (() => {
       ]
     },
     {
-      title: "每天证件、退税与分批提货",
+      title: "每天证件、退税与 48h 免税截止",
       items: [
         { id: "tax-1", text: "实体护照原件每天随身带（Goyard / 百货 / Olive Young 满 15,000₩ 现场免税）" },
         { id: "tax-2", text: "1/1 去新罗免税店下出租车前向司机要纸质小票（去 1F 服务台换代金券）" },
-        { id: "tax-3", text: "线上免税店下单核对 1/2 各自真实航班号与 T1/T2 航站楼（12:30 批 1/1 晚务必结账）" },
+        { id: "tax-3", text: "⚠️ 线上免税一般须起飞前 48h 下单！1/2 12:30 起飞的 2 人务必在 12/31 前结清（仅乐天 Same Day Pickup 支持起飞前 3h 下单）" },
         { id: "tax-4", text: "市内/汉南买的 >100ml 香水与大瓶洗护 1/1 晚全部装入托运行李" },
-        { id: "tax-5", text: "1/1 元旦早出门前在 Naver Map 搜韩文店名确认显示 영업 중（营业中）" }
+        { id: "tax-5", text: "1/1 出发前务必在 Naver Map 核对 4 家标红店（Mardi/OPEN YY/Nonfiction/BORNTOSTANDOUT）及灰色图钉具体门牌" }
       ]
     },
     {
@@ -1421,5 +1491,17 @@ window.SEOUL_DATA = (() => {
     }
   ];
 
-  return { CATEGORIES, DAY_META, DISTRICTS, PLACES, ROUTES, DAYS, DEPARTURE_BATCHES, SHOPPING_GUIDE, CHECKLIST };
+  return {
+    CATEGORIES,
+    VERIFIED_NOTICES,
+    UNVERIFIED_CLOSED_HANNAM,
+    DAY_META,
+    DISTRICTS,
+    PLACES,
+    ROUTES,
+    DAYS,
+    DEPARTURE_BATCHES,
+    SHOPPING_GUIDE,
+    CHECKLIST
+  };
 })();
