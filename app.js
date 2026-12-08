@@ -7,7 +7,10 @@
     category: "all",
     query: "",
     selectedId: null,
-    activeShopTab: SHOPPING_GUIDE[0].id
+    activeShopTab: SHOPPING_GUIDE[0].id,
+    mobileView: "map",
+    itineraryDay: window.innerWidth <= 768 ? "1" : "all",
+    noticesExpanded: false
   };
 
   let map;
@@ -141,7 +144,6 @@
     });
 
     const catWrap = $("#category-filters");
-    const searchBox = catWrap.querySelector(".search-box");
 
     const allBtn = document.createElement("button");
     allBtn.className = "chip-btn active";
@@ -152,7 +154,7 @@
       updateToolbarActive();
       renderMapAndList(false);
     });
-    catWrap.insertBefore(allBtn, searchBox);
+    catWrap.appendChild(allBtn);
 
     Object.entries(CATEGORIES).forEach(([key, meta]) => {
       const btn = document.createElement("button");
@@ -164,7 +166,7 @@
         updateToolbarActive();
         renderMapAndList(false);
       });
-      catWrap.insertBefore(btn, searchBox);
+      catWrap.appendChild(btn);
     });
 
     $("#place-search").addEventListener("input", (e) => {
@@ -283,9 +285,17 @@
 
     // Plot markers
     const latLngs = [];
+    const popupMaxWidth = Math.min(280, Math.max(210, window.innerWidth - 72));
+    const panPadTopLeft = window.innerWidth <= 768 ? L.point(16, 56) : L.point(24, 54);
+    const panPadBottomRight = window.innerWidth <= 768 ? L.point(16, 48) : L.point(24, 24);
     items.forEach((p) => {
       const marker = L.marker([p.lat, p.lng], { icon: makePinIcon(p) });
-      marker.bindPopup(() => makePopupHtml(p), { maxWidth: 320 });
+      marker.bindPopup(() => makePopupHtml(p), {
+        maxWidth: popupMaxWidth,
+        autoPan: true,
+        autoPanPaddingTopLeft: panPadTopLeft,
+        autoPanPaddingBottomRight: panPadBottomRight
+      });
       marker.on("click", () => {
         state.selectedId = p.id;
         highlightSidebarItem(p.id);
@@ -346,9 +356,27 @@
     });
   }
 
+  function setMobileView(view) {
+    state.mobileView = view;
+    const grid = $("#map-grid");
+    if (grid) grid.dataset.mobileView = view;
+    document.querySelectorAll("#mobile-view-switch .view-switch-btn").forEach((b) => {
+      const active = b.dataset.view === view;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (view === "map" && map) {
+      setTimeout(() => map.invalidateSize(), 60);
+    }
+  }
+
   function focusPlaceOnMap(id, scrollToMap = true) {
     const place = PLACES.find((p) => p.id === id);
     if (!place) return;
+
+    if (window.innerWidth <= 1024 && state.mobileView !== "map") {
+      setMobileView("map");
+    }
 
     if (!markerById.has(id)) {
       state.day = "all";
@@ -367,19 +395,49 @@
     }
 
     const zoomTarget = place.district === "seongsu" || place.district === "hannam" ? 16 : 15;
-    map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), zoomTarget), { duration: 0.7 });
-
+    const targetZoom = Math.max(map.getZoom(), zoomTarget);
     setTimeout(() => {
-      const marker = markerById.get(id);
-      if (marker) marker.openPopup();
-    }, 350);
+      let opened = false;
+      const openTargetPopup = () => {
+        if (opened) return;
+        opened = true;
+        const marker = markerById.get(id);
+        if (marker) marker.openPopup();
+      };
+      map.once("moveend", openTargetPopup);
+      map.flyTo([place.lat, place.lng], targetZoom, { duration: 0.45 });
+      setTimeout(openTargetPopup, 620);
+    }, 80);
+  }
+
+  function renderItineraryTabs() {
+    const tabsEl = $("#itinerary-tabs");
+    if (!tabsEl) return;
+    const options = [
+      { id: "all", label: "全部 4 天展开" },
+      { id: "1", label: "Day 1 · 12/30 落地" },
+      { id: "2", label: "Day 2 · 12/31 血拼跨年" },
+      { id: "3", label: "Day 3 · 1/1 皮肤科+新罗+汉南" },
+      { id: "4", label: "Day 4 · 1/2 返程" }
+    ];
+    tabsEl.innerHTML = options
+      .map(
+        (opt) => `
+      <button type="button" class="chip-btn ${state.itineraryDay === opt.id ? "active" : ""}" data-itinerary-day="${escapeHtml(opt.id)}" role="tab" aria-selected="${state.itineraryDay === opt.id}">
+        ${escapeHtml(opt.label)}
+      </button>
+    `
+      )
+      .join("");
   }
 
   function renderDayCards() {
+    renderItineraryTabs();
     const container = $("#day-cards");
     const placeMap = new Map(PLACES.map((p) => [p.id, p]));
+    const visibleDays = state.itineraryDay === "all" ? DAYS : DAYS.filter((d) => d.day === state.itineraryDay);
 
-    container.innerHTML = DAYS.map((dayObj) => {
+    container.innerHTML = visibleDays.map((dayObj) => {
       const slotsHtml = dayObj.slots
         .map((slot) => {
           const pills = (slot.placeIds || [])
@@ -581,6 +639,13 @@
       if (shopTab) {
         state.activeShopTab = shopTab.dataset.shopTab;
         renderShoppingAtlas();
+        return;
+      }
+
+      const itTab = e.target.closest("[data-itinerary-day]");
+      if (itTab) {
+        state.itineraryDay = itTab.dataset.itineraryDay;
+        renderDayCards();
       }
     });
 
@@ -651,6 +716,80 @@
     }
   }
 
+  function initResponsiveControls() {
+    document.querySelectorAll("#mobile-view-switch .view-switch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setMobileView(btn.dataset.view));
+    });
+
+    const workbench = $("#map-workbench");
+    const fsBtn = $("#map-fullscreen-btn");
+    const toggleFullscreen = (forceState) => {
+      if (!workbench || !fsBtn) return;
+      const next = typeof forceState === "boolean" ? forceState : !workbench.classList.contains("is-fullscreen");
+      workbench.classList.toggle("is-fullscreen", next);
+      document.body.style.overflow = next ? "hidden" : "";
+      fsBtn.textContent = next ? "✕ 退出全屏" : "⛶ 全屏地图";
+      setTimeout(() => map && map.invalidateSize(), 80);
+    };
+
+    if (fsBtn) {
+      fsBtn.addEventListener("click", () => toggleFullscreen());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && workbench && workbench.classList.contains("is-fullscreen")) {
+          toggleFullscreen(false);
+        }
+      });
+    }
+
+    const legendEl = $("#map-legend");
+    const legendBtn = $("#legend-toggle-btn");
+    if (legendEl && legendBtn) {
+      if (window.innerWidth <= 768) {
+        legendEl.classList.add("collapsed");
+        legendBtn.setAttribute("aria-expanded", "false");
+      }
+      legendBtn.addEventListener("click", () => {
+        const collapsed = legendEl.classList.toggle("collapsed");
+        legendBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      });
+    }
+
+    const noticesGrid = $("#notices-grid");
+    const noticesBtn = $("#notices-toggle-btn");
+    if (noticesGrid && noticesBtn) {
+      noticesBtn.addEventListener("click", () => {
+        state.noticesExpanded = !state.noticesExpanded;
+        noticesGrid.classList.toggle("mobile-collapsed", !state.noticesExpanded);
+        noticesBtn.setAttribute("aria-expanded", state.noticesExpanded ? "true" : "false");
+        noticesBtn.textContent = state.noticesExpanded ? "收起部分提醒 ↑" : "展开全部 8 条核实提醒 ↓";
+      });
+    }
+
+    const backBtn = $("#back-to-map-btn");
+    const mapSection = $("#map-section");
+    if (backBtn && mapSection) {
+      backBtn.addEventListener("click", () => {
+        mapSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      window.addEventListener(
+        "scroll",
+        () => {
+          const rect = mapSection.getBoundingClientRect();
+          backBtn.classList.toggle("visible", rect.bottom < 120);
+        },
+        { passive: true }
+      );
+    }
+
+    const dockLinks = Array.from(document.querySelectorAll("#mobile-dock a"));
+    dockLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        dockLinks.forEach((l) => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+  }
+
   function bootstrap() {
     initMap();
     renderNoticesAndUnverified();
@@ -661,6 +800,7 @@
     renderShoppingAtlas();
     renderChecklist();
     bindGlobalEvents();
+    initResponsiveControls();
   }
 
   document.addEventListener("DOMContentLoaded", bootstrap);

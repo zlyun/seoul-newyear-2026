@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>首尔跨年 4 天 3 晚路线地图与品牌全览（2026.12.30 – 2027.01.02）</title>
   <meta name="description" content="5人同行首尔跨年4天3晚终极攻略：包含交互式路线地图、全品牌精准定位、分批返程、皮肤科术后护理及行前核对清单。" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -15,6 +15,7 @@
         <span class="brand-dot"></span>
         <span>SEOUL NYE 2026–2027 · 5人全览指南</span>
       </div>
+      <a class="mobile-top-cta" href="#notices-section">必看 8 条</a>
       <nav class="nav-links" aria-label="页面导航">
         <a href="#notices-section">出发前必看</a>
         <a href="#map-section">路线地图</a>
@@ -80,7 +81,8 @@
           </div>
           <a class="btn-outline" href="#unverified-section">查看汉南闭店 &amp; 23 处待核对清单 ↓</a>
         </div>
-        <div id="notices-grid" class="notice-grid"></div>
+        <div id="notices-grid" class="notice-grid mobile-collapsed"></div>
+        <button type="button" id="notices-toggle-btn" class="notices-toggle-btn" aria-expanded="false">展开全部 8 条核实提醒 ↓</button>
       </div>
     </section>
 
@@ -94,23 +96,30 @@
         </div>
       </div>
 
-      <div class="map-workbench">
+      <div class="map-workbench" id="map-workbench">
         <div class="map-toolbar">
-          <div class="toolbar-row" id="day-filters">
-            <span class="toolbar-label">按天路线</span>
-          </div>
-          <div class="toolbar-row" id="district-filters">
-            <span class="toolbar-label">商圈缩放</span>
-          </div>
-          <div class="toolbar-row" id="category-filters">
-            <span class="toolbar-label">品类筛选</span>
+          <div class="toolbar-main">
+            <div class="toolbar-row toolbar-scroll" id="day-filters">
+              <span class="toolbar-label">按天路线</span>
+            </div>
             <div class="search-box">
               <input id="place-search" type="search" placeholder="搜索品牌 / 餐厅 / 韩文名..." aria-label="搜索品牌或地点" />
             </div>
           </div>
+          <div class="toolbar-row toolbar-scroll" id="district-filters">
+            <span class="toolbar-label">商圈缩放</span>
+          </div>
+          <div class="toolbar-row toolbar-scroll" id="category-filters">
+            <span class="toolbar-label">品类筛选</span>
+          </div>
         </div>
 
-        <div class="map-grid">
+        <div class="mobile-view-switch" id="mobile-view-switch" role="tablist" aria-label="地图与列表视图切换">
+          <button type="button" class="view-switch-btn active" data-view="map" role="tab" aria-selected="true">🗺️ 地图视图</button>
+          <button type="button" class="view-switch-btn" data-view="list" role="tab" aria-selected="false">📋 门店列表</button>
+        </div>
+
+        <div class="map-grid" id="map-grid" data-mobile-view="map">
           <aside class="map-sidebar" aria-label="路线地点列表">
             <div class="sidebar-count">
               <span id="visible-count">加载中...</span>
@@ -120,15 +129,19 @@
           </aside>
 
           <div class="map-canvas-wrap">
+            <button type="button" id="map-fullscreen-btn" class="map-float-btn" aria-label="切换全屏地图">⛶ 全屏地图</button>
             <div id="seoul-map" role="region" aria-label="首尔跨年行程交互地图"></div>
-            <div class="map-legend">
-              <span class="legend-item"><span class="legend-line" style="background:#8b5cf6"></span>Day 1 · 12/30</span>
-              <span class="legend-item"><span class="legend-line" style="background:#c84b31"></span>Day 2 · 12/31</span>
-              <span class="legend-item"><span class="legend-line" style="background:#1d7874"></span>Day 3 · 1/1</span>
-              <span class="legend-item"><span class="legend-line" style="background:#2563eb"></span>Day 4 · 1/2</span>
-              <span class="legend-item"><span class="cat-dot" style="background:#161b26"></span>民宿锚点</span>
-              <span class="legend-item"><span class="cat-dot" style="background:#6b7280"></span>灰色图钉 = 位置待核对 (23)</span>
-              <span class="legend-item"><span class="cat-dot" style="background:#dc2626"></span>红标 = 1/1 闭店风险 (4)</span>
+            <div class="map-legend" id="map-legend">
+              <button type="button" id="legend-toggle-btn" class="legend-toggle" aria-expanded="true">图例</button>
+              <div class="legend-items">
+                <span class="legend-item"><span class="legend-line" style="background:#8b5cf6"></span>Day 1 · 12/30</span>
+                <span class="legend-item"><span class="legend-line" style="background:#c84b31"></span>Day 2 · 12/31</span>
+                <span class="legend-item"><span class="legend-line" style="background:#1d7874"></span>Day 3 · 1/1</span>
+                <span class="legend-item"><span class="legend-line" style="background:#2563eb"></span>Day 4 · 1/2</span>
+                <span class="legend-item"><span class="cat-dot" style="background:#161b26"></span>民宿锚点</span>
+                <span class="legend-item"><span class="cat-dot" style="background:#6b7280"></span>灰色图钉 = 位置待核对 (23)</span>
+                <span class="legend-item"><span class="cat-dot" style="background:#dc2626"></span>红标 = 1/1 闭店风险 (4)</span>
+              </div>
             </div>
           </div>
         </div>
@@ -144,6 +157,7 @@
           <p class="section-desc">点击下方任意门店徽章，页面将平滑跳转至上方地图并定位高亮该店。</p>
         </div>
       </div>
+      <div id="itinerary-tabs" class="itinerary-tabs" role="tablist" aria-label="每日行程切换"></div>
       <div id="day-cards" class="day-cards"></div>
     </section>
 
@@ -232,6 +246,15 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <button type="button" id="back-to-map-btn" class="back-to-map-btn" aria-label="返回路线地图">↑ 返回路线地图</button>
+
+  <nav class="mobile-dock" id="mobile-dock" aria-label="移动端底部导航">
+    <a href="#map-section" class="active"><span>🗺️</span><small>地图</small></a>
+    <a href="#itinerary-section"><span>📅</span><small>行程</small></a>
+    <a href="#shopping-section"><span>🛍️</span><small>清单</small></a>
+    <a href="#checklist-section"><span>✅</span><small>核对</small></a>
+  </nav>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="data.js"></script>
