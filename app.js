@@ -416,8 +416,8 @@
     const options = [
       { id: "all", label: "全部 4 天展开" },
       { id: "1", label: "Day 1 · 12/30 落地" },
-      { id: "2", label: "Day 2 · 12/31 血拼跨年" },
-      { id: "3", label: "Day 3 · 1/1 皮肤科+新罗+汉南" },
+      { id: "2", label: "Day 2 · 12/31 岛山+圣水+纛岛+明洞" },
+      { id: "3", label: "Day 3 · 1/1 皮肤科+汉南" },
       { id: "4", label: "Day 4 · 1/2 返程" }
     ];
     tabsEl.innerHTML = options
@@ -695,9 +695,19 @@
       ).join("");
     }
 
+    const approxItems = PLACES.filter((p) => p.approx);
+    const riskItems = PLACES.filter((p) => p.nydRisk);
+    const legApprox = $("#legend-approx-count");
+    const legRisk = $("#legend-risk-count");
+    const descCount = $("#approx-desc-count");
+    const headCount = $("#approx-heading-count");
+    if (legApprox) legApprox.textContent = String(approxItems.length);
+    if (legRisk) legRisk.textContent = String(riskItems.length);
+    if (descCount) descCount.textContent = String(approxItems.length);
+    if (headCount) headCount.textContent = String(approxItems.length);
+
     const approxEl = $("#approx-places-list");
     if (approxEl) {
-      const approxItems = PLACES.filter((p) => p.approx);
       approxEl.innerHTML = approxItems
         .map(
           (p) => `
