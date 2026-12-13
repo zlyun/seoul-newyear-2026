@@ -98,11 +98,11 @@ window.SEOUL_DATA = (() => {
 
   const DISTRICTS = [
     { id: "seoul", label: "首尔全景", center: [37.548, 126.978], zoom: 12 },
-    { id: "gangnam", label: "江南 Goyard + 岛山 (8店)", center: [37.5235, 127.0365], zoom: 15 },
-    { id: "seongsu", label: "圣水 + 纛岛汉江 (15店)", center: [37.5390, 127.0585], zoom: 14 },
+    { id: "gangnam", label: "江南 Goyard + 岛山 (9店)", center: [37.5235, 127.0365], zoom: 15 },
+    { id: "seongsu", label: "圣水 + 纛岛汉江 (17店)", center: [37.5390, 127.0585], zoom: 14 },
     { id: "myeongdong", label: "明洞 + 乙支路", center: [37.5646, 126.9885], zoom: 15 },
     { id: "jongno", label: "钟路 + 西村 + 景福宫", center: [37.5758, 126.9788], zoom: 15 },
-    { id: "hannam", label: "汉南洞 (18店)", center: [37.5362, 127.0022], zoom: 16 },
+    { id: "hannam", label: "汉南洞 (19店)", center: [37.5362, 127.0022], zoom: 16 },
     { id: "hongdae", label: "麻浦 + 弘大 + 望远 + 合井", center: [37.5578, 126.9165], zoom: 14 }
   ];
 
@@ -140,7 +140,7 @@ window.SEOUL_DATA = (() => {
       category: "food",
       district: "hongdae",
       time: "12/30 · 22:30–24:00（24h 연중무휴）",
-      desc: "어울마당로 131。已核实 24 小时营业、支持多语平板点餐！猪肉汤饭/血肠汤饭/白切肉一次配齐，20:30 落地进城不用赶截单。"
+      desc: "어울마당로 131。已核实 24 小时营业、支持桌边中文平板自助点餐直接刷卡（0 语言障碍，人均约 90 RMB）！群友强推一人份脊骨汤（뼈해장국），猪肉汤饭/血肠汤饭/白切肉一次配齐，20:30 落地进城不用赶截单。"
     },
     {
       id: "donsubaek-hongdae",
@@ -362,6 +362,20 @@ window.SEOUL_DATA = (() => {
       time: "12/31 · 备选专柜",
       desc: "COEX 三成站旁，人相对少不用排长队。"
     },
+    {
+      id: "cheongdam-sundubu",
+      name: "清潭嫩豆腐 本店（岛山顺路热汤）",
+      en: "Cheongdam Sundubu Main",
+      kr: "청담순두부 본점",
+      searchKr: "서울 강남구 도산대로53길 19",
+      lat: 37.52442,
+      lng: 127.03837,
+      days: ["2"],
+      category: "food",
+      district: "gangnam",
+      time: "12/31 · 12:30–13:15 岛山圈午餐",
+      desc: "도산대로53길 19（距 Alo Dosan / Grove 步行约 5 分钟，Tel 02-545-4840；过去以 24h 闻名，近年营业时间可能调整如 08:00–23:00，周四午间稳开）。墙上众多明星签名，招牌海鲜豆腐汤（해물순두부）与牛肉菌菇豆腐汤（소고기버섯순두부），热腾腾暖胃，人均约 85 RMB。"
+    },
 
     // === DAY 2 AFTERNOON: SEONGSU PRUNED 6 CORE + TTUKSEOM RAMYEON ===
     {
@@ -558,6 +572,35 @@ window.SEOUL_DATA = (() => {
       desc: "定时出炉（12:30 / 14:00 / 15:30），直接外带黄油盐面包边走边吃，不坐下占时间！"
     },
     {
+      id: "gangnam-myeonok-seongsu",
+      name: "江南面屋 圣水店（酱香炖牛排锅 · 无午休）",
+      en: "Gangnam Myeonok Seongsu",
+      kr: "강남면옥 성수점",
+      searchKr: "서울 성동구 성수일로 77",
+      lat: 37.54744,
+      lng: 127.05026,
+      days: ["2"],
+      category: "food",
+      district: "seongsu",
+      time: "12/31 · 11:00–21:30（无午休 · LO 20:45）",
+      desc: "성수일로 77 서울숲IT밸리 1층 110호（2 号线纛岛站 4 号口步行 1 分钟，Tel 02-6968-0888）。招牌酱香炖牛排锅（갈비찜）微甜软糯脱骨、非烤肉不辣，附牛肉汤、姨母帮忙剪肉且收尾可加饭拌酱汁（小份 5.2万₩/中份 6.7万₩/大份 8.2万₩），极适合 5 人分食；若不在岛山吃豆腐汤可选这家。"
+    },
+    {
+      id: "breadypost-seongsu",
+      name: "Breadypost 椒盐卷饼 圣水店（玉米乳酪招牌）",
+      en: "Breadypost Seongsu",
+      kr: "브레디포스트 성수점",
+      searchKr: "서울 성동구 상원1길 5",
+      lat: 37.54595,
+      lng: 127.04803,
+      days: ["2"],
+      approx: true,
+      category: "food",
+      district: "seongsu",
+      time: "12/31 · 10:00–20:00（明洞亦有分店）",
+      desc: "상원1길 5（紧邻江南面屋圣水店，人均 40–80 RMB）。招牌玉米乳酪（脆玉米片+顺滑奶油乳酪）与培根韭菜口味椒盐卷饼。如圣水只逛演武场路不绕去上院街，明洞亦有分店（브레디포스트 명동점，명동8가길 31，09:00–21:00，紧邻 Adidas M-Plaza）。"
+    },
+    {
       id: "ttukseom-hangang",
       name: "纛岛汉江公园（室内暖气泡面 · 省 45 分）",
       en: "Ttukseom Hangang Park (7-Eleven Arirang)",
@@ -632,6 +675,20 @@ window.SEOUL_DATA = (() => {
       district: "myeongdong",
       time: "12/31 · 按需",
       desc: "如需快速配韩国近视镜片（30–60 分钟可取），先与店员确认“镜框+镜片总价”。"
+    },
+    {
+      id: "odarijip-myeongdong",
+      name: "乌达里家酱蟹 明洞总店（全年无休 · 术后勿生腌）",
+      en: "Odarijip Ganjang Gejang Myeongdong",
+      kr: "오다리집 간장게장 명동점",
+      searchKr: "서울 중구 명동8나길 28",
+      lat: 37.56143,
+      lng: 126.98346,
+      days: ["2", "3"],
+      category: "food",
+      district: "myeongdong",
+      time: "12/31 晚 / 1/1 独行备选（09:00–23:00/24:00）",
+      desc: "명동8나길 28 2~3층（距 Adidas M-Plaza 步行 1 分钟，全年无休，Tel 02-778-6767）。招牌花蟹酱蟹套餐配蟹拌饭与蒸蛋（人均 150–180 RMB，可中文沟通且支持支付宝/银联），适合 12/31 晚不想只吃烤肉的备选或 1/1 未做皮肤科同行者。⚠️ 1/1 刚做完皮肤科的 4 人勿吃生腌冷食。"
     },
     {
       id: "sekwang-euljiro",
@@ -1137,7 +1194,22 @@ window.SEOUL_DATA = (() => {
       category: "food",
       district: "hannam",
       time: "1/1 · 11:00–21:00（全天无午休）",
-      desc: "대사관로5길 12。招牌牛油果汉堡，全天不午休适合不想喝汤的同行者，或 15:00–17:00 错峰随时吃。"
+      desc: "대사관로5길 12。群友推荐炸鸡汉堡、牛肉汉堡、招牌牛油果汉堡与炸鸡薯条（人均约 50 RMB），全天不午休适合不想喝汤的同行者或 15:00–17:00 错峰随时吃。⚠️ 炸鸡薯条偏辣，术后 4 人请避开辣味薯条。"
+    },
+    {
+      id: "hannam-gamjatang",
+      name: "汉南洞 24h 土豆脊骨汤（1/1 周五稳开 · 微辣提示）",
+      en: "Hannam 24h Gamjatang",
+      kr: "한남동감자탕 (24시뼈다귀감자탕)",
+      searchKr: "서울 용산구 대사관로 73",
+      lat: 37.53329,
+      lng: 127.00562,
+      days: ["3"],
+      approx: true,
+      category: "food",
+      district: "hannam",
+      time: "1/1 · 24h 营业（仅周二08:00–周三07:00整修）",
+      desc: "용산구 대사관로 73 1층。本地人与韩国明星打卡老店，元旦周五 24 小时稳开，招牌土豆脊骨汤加收尾炒饭（人均约 150 RMB）。⚠️ 红汤偏微辣，1/1 刚做完皮肤科的 4 人仍首选清汤汉南明太鱼干汤或 Solsot 热釜饭，能吃淡辣或未做医美同行者可选。"
     },
 
     // === DAY 4: 1/2 SPLIT DEPARTURE & LAST CHANCE ===
@@ -1371,15 +1443,15 @@ window.SEOUL_DATA = (() => {
           time: "11:15–13:10",
           transit: "弘大叫 Venti 或 2 辆车至 Galleria EAST 约 30–40 分钟；江南圈内全步行（约 10 分钟）",
           title: "江南 Galleria EAST Goyard + 岛山公园 4 店连逛（大升级）",
-          text: "11:15–12:00 先冲 Galleria 名品馆 EAST 1F 选 Goyard（带实体护照退税）；12:10–13:10 步行 10 分钟逛 Alo Dosan（B2–4F 亚洲旗舰大店，强过汉南小店）、HAUS NOWHERE DOSAN（GM+Tamburins+Nudake）、Mardi 岛山（12:00 开）与 Grove 狎鸥亭，一次消除 1/1 元旦闭店焦虑！",
-          placeIds: ["galleria-east", "alo-dosan", "haus-nowhere-dosan", "mardi-dosan", "grove-apgujeong", "shinsegae-gangnam", "hyundai-trade-center"]
+          text: "11:15–12:00 先冲 Galleria 名品馆 EAST 1F 选 Goyard（带实体护照退税）；12:10–13:10 步行 10 分钟逛 Alo Dosan（B2–4F 亚洲旗舰大店，强过汉南小店）、HAUS NOWHERE DOSAN（GM+Tamburins+Nudake）、Mardi 岛山（12:00 开）与 Grove 狎鸥亭，一次消除 1/1 元旦闭店焦虑！如需就近吃热汤午饭，步行 5 分钟可达清潭嫩豆腐本店（청담순두부 본점）。",
+          placeIds: ["galleria-east", "alo-dosan", "haus-nowhere-dosan", "mardi-dosan", "grove-apgujeong", "shinsegae-gangnam", "hyundai-trade-center", "cheongdam-sundubu"]
         },
         {
           time: "13:25–15:55",
           transit: "岛山打车过圣水大桥仅约 15–20 分钟",
           title: "圣水洞 2.5 小时精华 6 店（不贪多不拥挤）",
-          text: "把 Matin Kim / NYUNYU / Blue Elephant 移至明洞夜逛（开到 22:00–23:00），圣水集中逛：Musinsa 大林仓库 + Musinsa Standard + EQL + SATUR/COOR + Stand Oil（汉南无此店）+ Adidas 圣水 + Olive Young N 圣水（5 层最大，买齐术后修护），14:00 外带出炉的自然岛盐面包！",
-          placeIds: ["musinsa-standard-seongsu", "musinsa-daerim", "eql-seongsu", "satur-seongsu", "coor-seongsu", "stand-oil-seongsu", "adidas-seongsu", "oliveyoung-n-seongsu", "jayeondo-salt-bread"]
+          text: "把 Matin Kim / NYUNYU / Blue Elephant 移至明洞夜逛（开到 22:00–23:00），圣水集中逛：Musinsa 大林仓库 + Musinsa Standard + EQL + SATUR/COOR + Stand Oil（汉南无此店）+ Adidas 圣水 + Olive Young N 圣水（5 层最大，买齐术后修护），14:00 外带出炉的自然岛盐面包！圣水热食与下午茶补给推荐江南面屋圣水店（无午休酱香牛排锅，适合 5 人）及 Breadypost（玉米乳酪/培根韭菜椒盐卷饼，明洞亦有分店）。",
+          placeIds: ["musinsa-standard-seongsu", "musinsa-daerim", "eql-seongsu", "satur-seongsu", "coor-seongsu", "stand-oil-seongsu", "adidas-seongsu", "oliveyoung-n-seongsu", "jayeondo-salt-bread", "gangnam-myeonok-seongsu", "breadypost-seongsu"]
         },
         {
           time: "16:15–17:15",
@@ -1395,9 +1467,9 @@ window.SEOUL_DATA = (() => {
           transit: "纛岛打车沿江边北路或 2/7 号线至明洞约 25–35 分钟；商圈内全步行",
           title: "明洞一次清完：新世界灯光秀 + 线下免税 + Adidas M-Plaza DIY + 路边大店",
           imageInline: "assets/myeongdong-nye.svg",
-          text: "先看新世界巨幕灯光秀！19:45 前完成乐天/新世界线下免税（GM 试戴购买+试香，省得 1/1 再跑新罗）与 TNF 白标/Marithé，去 명동8길 27 (M-Plaza) Adidas 做 DIY；旁边营业至 22:00–23:00 的 Matin Kim、EMIS、Blue Elephant、NYUNYU 晚饭前后都能从容逛！",
+          text: "先看新世界巨幕灯光秀！19:45 前完成乐天/新世界线下免税（GM 试戴购买+试香，省得 1/1 再跑新罗）与 TNF 白标/Marithé，去 명동8길 27 (M-Plaza) Adidas 做 DIY；旁边营业至 22:00–23:00 的 Matin Kim、EMIS、Blue Elephant、NYUNYU 晚饭前后都能从容逛！距 M-Plaza 步行 1 分钟的乌达里家酱蟹（开至 23:00–24:00，中文/支付宝友好）可作非烤肉或夜宵备选，但 1/1 术后 4 人勿吃生腌。",
           warn: "线上免税比价 & 截单：试香后用乐天/新罗/新世界三家 App 购物车比价。1/2 12:30 起飞 2 人务必今晚锁单（仅三家带标的 3시간전샵 商品支持起飞前 3h 下单）。",
-          placeIds: ["shinsegae-main", "lotte-main", "adidas-myeongdong", "davich-myeongdong"]
+          placeIds: ["shinsegae-main", "lotte-main", "adidas-myeongdong", "davich-myeongdong", "odarijip-myeongdong"]
         },
         {
           time: "20:00–22:00",
@@ -1462,8 +1534,8 @@ window.SEOUL_DATA = (() => {
           time: "19:30–20:45",
           transit: "6 号线汉江镇站一线直达麻浦区厅站（约 30–35 分钟）",
           title: "术后收官晚餐：汉南明太鱼干汤（17:00 后开餐）/ Solsot 釜饭 / Downtowner",
-          text: "汉南明太鱼干汤（15:00–17:00 午休，19:30 晚餐正好安全）或同巷无午休的 Solsot 热釜饭（솔솥 한남점）、Downtowner（全天不休）。回民宿整理 >100ml 液体托运，做好 4 人术后修护！",
-          placeIds: ["hannam-bugeoguk", "solsot-hannam", "downtowner-hannam", "verdi-stay"]
+          text: "汉南明太鱼干汤（15:00–17:00 午休，19:30 晚餐正好安全）或同巷无午休的 Solsot 热釜饭（솔솥 한남점）、Downtowner（全天不休，术后 4 人避开辣味薯条）。此外汉南 24h 土豆脊骨汤（한남동감자탕，1/1 周五 24h 稳开）可作重口/未做医美同行者备选（⚠️ 红汤微辣，术后 4 人仍首选清汤明太鱼干汤或 Solsot 釜饭）。回民宿整理 >100ml 液体托运，做好 4 人术后修护！",
+          placeIds: ["hannam-bugeoguk", "solsot-hannam", "downtowner-hannam", "hannam-gamjatang", "verdi-stay"]
         }
       ]
     },
