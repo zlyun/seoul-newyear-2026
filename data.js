@@ -98,8 +98,8 @@ window.SEOUL_DATA = (() => {
 
   const DISTRICTS = [
     { id: "seoul", label: "首尔全景", center: [37.548, 126.978], zoom: 12 },
-    { id: "gangnam", label: "江南 Goyard + 岛山 (9店)", center: [37.5235, 127.0365], zoom: 15 },
-    { id: "seongsu", label: "圣水 + 纛岛汉江 (17店)", center: [37.5390, 127.0585], zoom: 14 },
+    { id: "gangnam", label: "江南 Goyard + 岛山 (10店)", center: [37.5235, 127.0365], zoom: 15 },
+    { id: "seongsu", label: "圣水 + 纛岛汉江 (18店)", center: [37.5390, 127.0585], zoom: 14 },
     { id: "myeongdong", label: "明洞 + 乙支路", center: [37.5646, 126.9885], zoom: 15 },
     { id: "jongno", label: "钟路 + 西村 + 景福宫", center: [37.5758, 126.9788], zoom: 15 },
     { id: "hannam", label: "汉南洞 (19店)", center: [37.5362, 127.0022], zoom: 16 },
@@ -376,6 +376,20 @@ window.SEOUL_DATA = (() => {
       time: "12/31 · 12:30–13:15 岛山圈午餐",
       desc: "도산대로53길 19（距 Alo Dosan / Grove 步行约 5 分钟，Tel 02-545-4840；过去以 24h 闻名，近年营业时间可能调整如 08:00–23:00，周四午间稳开）。墙上众多明星签名，招牌海鲜豆腐汤（해물순두부）与牛肉菌菇豆腐汤（소고기버섯순두부），热腾腾暖胃，人均约 85 RMB。"
     },
+    {
+      id: "sinsa-sogopchang-main",
+      name: "新沙牛肠 总店（12/30 跨江夜宵备选）",
+      en: "Sinsa Sogopchang Main",
+      kr: "신사소곱창 신사본점",
+      searchKr: "서울 강남구 압구정로2길 62",
+      lat: 37.51777,
+      lng: 127.02144,
+      days: ["1"],
+      category: "food",
+      district: "gangnam",
+      time: "12/30 · 备选（16:00–01:00 · LO 00:10）",
+      desc: "강남구 압구정로2길 62（林荫道）。招牌牛小肠/大肠/牛肚拼盘（不吃肥可单点小肠+牛胃，送泡面、必加炒饭与土豆年糕，人均约 150–190 RMB）。⚠️ 距麻浦民宿跨江约 15 公里（夜间打车单程 25–35 分），且仅卖内脏无普通韩牛；如 12/30 晚改吃这家，12/31 晚建议改吃非烤肉（如乌达里家酱蟹）避免连吃两晚烤肉。"
+    },
 
     // === DAY 2 AFTERNOON: SEONGSU PRUNED 6 CORE + TTUKSEOM RAMYEON ===
     {
@@ -599,6 +613,21 @@ window.SEOUL_DATA = (() => {
       district: "seongsu",
       time: "12/31 · 10:00–20:00（明洞亦有分店）",
       desc: "상원1길 5（紧邻江南面屋圣水店，人均 40–80 RMB）。招牌玉米乳酪（脆玉米片+顺滑奶油乳酪）与培根韭菜口味椒盐卷饼。如圣水只逛演武场路不绕去上院街，明洞亦有分店（브레디포스트 명동점，명동8가길 31，09:00–21:00，紧邻 Adidas M-Plaza）。"
+    },
+    {
+      id: "sinsa-sogopchang-seongsu",
+      name: "新沙牛肠 圣水店（12/31 顺路备选 · 白天也开）",
+      en: "Sinsa Sogopchang Seongsu",
+      kr: "신사소곱창 성수점",
+      searchKr: "서울 성동구 연무장길 5-9",
+      lat: 37.54498,
+      lng: 127.05410,
+      days: ["2"],
+      approx: true,
+      category: "food",
+      district: "seongsu",
+      time: "12/31 · 顺路备选（11:00–22:30 · LO 22:00）",
+      desc: "성동구 연무장길 5-9 1~2F（Tel 0507-1364-5047，就在圣水主街演武场路/Olive Young N 附近，白天即营业免去 12/30 深夜跨江！）。同样主营纯牛肠拼盘（无普通韩牛），若 5 人都爱吃牛肠可 12/31 下午在此吃早晚饭并取消当晚世光烤肉。"
     },
     {
       id: "ttukseom-hangang",
@@ -1416,8 +1445,8 @@ window.SEOUL_DATA = (() => {
           time: "22:30–24:00",
           transit: "叫 1 辆 Kakao T Venti 或 2 辆普通车（2+3人）去弘大约 10 分钟",
           title: "弘大 24h 深夜热食（保底首选保承会馆 / 豚寿百）",
-          text: "首选 24 小时营业、环境干净且支持中文平板点餐的保承会馆（보승회관）或周二至六 24h 的豚寿百（돈수백）。若航班极准时且 22:30 前能落座才选 Myth 猪脚小姐（23:00 截单）。",
-          placeIds: ["boseung-hoegwan", "donsubaek-hongdae", "myth-jokbal"]
+          text: "首选 24 小时营业、环境干净且支持中文平板点餐的保承会馆（보승회관）或周二至六 24h 的豚寿百（돈수백）。若航班极准时且 22:30 前能落座才选 Myth 猪脚小姐（23:00 截单）。如 5 人都想吃烤牛肠且航班准点，也可作跨江备选去新沙牛肠总店（신사소곱창，LO 00:10，单程车程 25–35 分；若今晚吃牛肠，12/31 晚建议改吃非烤肉）。",
+          placeIds: ["boseung-hoegwan", "donsubaek-hongdae", "myth-jokbal", "sinsa-sogopchang-main"]
         }
       ]
     },
@@ -1450,8 +1479,8 @@ window.SEOUL_DATA = (() => {
           time: "13:25–15:55",
           transit: "岛山打车过圣水大桥仅约 15–20 分钟",
           title: "圣水洞 2.5 小时精华 6 店（不贪多不拥挤）",
-          text: "把 Matin Kim / NYUNYU / Blue Elephant 移至明洞夜逛（开到 22:00–23:00），圣水集中逛：Musinsa 大林仓库 + Musinsa Standard + EQL + SATUR/COOR + Stand Oil（汉南无此店）+ Adidas 圣水 + Olive Young N 圣水（5 层最大，买齐术后修护），14:00 外带出炉的自然岛盐面包！圣水热食与下午茶补给推荐江南面屋圣水店（无午休酱香牛排锅，适合 5 人）及 Breadypost（玉米乳酪/培根韭菜椒盐卷饼，明洞亦有分店）。",
-          placeIds: ["musinsa-standard-seongsu", "musinsa-daerim", "eql-seongsu", "satur-seongsu", "coor-seongsu", "stand-oil-seongsu", "adidas-seongsu", "oliveyoung-n-seongsu", "jayeondo-salt-bread", "gangnam-myeonok-seongsu", "breadypost-seongsu"]
+          text: "把 Matin Kim / NYUNYU / Blue Elephant 移至明洞夜逛（开到 22:00–23:00），圣水集中逛：Musinsa 大林仓库 + Musinsa Standard + EQL + SATUR/COOR + Stand Oil（汉南无此店）+ Adidas 圣水 + Olive Young N 圣水（5 层最大，买齐术后修护），14:00 外带出炉的自然岛盐面包！圣水热食与下午茶补给推荐江南面屋圣水店（无午休酱香牛排锅，适合 5 人）及 Breadypost（玉米乳酪/培根韭菜椒盐卷饼，明洞亦有分店）；新沙牛肠圣水店（연무장길 5-9，11:00–22:30）就在主街可作烤牛肠顺路备选。",
+          placeIds: ["musinsa-standard-seongsu", "musinsa-daerim", "eql-seongsu", "satur-seongsu", "coor-seongsu", "stand-oil-seongsu", "adidas-seongsu", "oliveyoung-n-seongsu", "jayeondo-salt-bread", "gangnam-myeonok-seongsu", "breadypost-seongsu", "sinsa-sogopchang-seongsu"]
         },
         {
           time: "16:15–17:15",
