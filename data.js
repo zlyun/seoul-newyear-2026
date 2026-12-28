@@ -404,7 +404,7 @@ window.SEOUL_DATA = (() => {
       major: true,
       category: "menswear",
       district: "seongsu",
-      time: "12/31 · 13:25–16:45（圣水核心线）",
+      time: "12/31 · 13:25–16:30（圣水核心线）",
       desc: "演武场路 83。高性价比韩式基础款：宽松神裤（牛仔/工装/卫裤）、重磅卫衣，可直接退税。"
     },
     {
@@ -659,7 +659,7 @@ window.SEOUL_DATA = (() => {
       major: true,
       category: "perfume",
       district: "myeongdong",
-      time: "12/31 · 17:30–20:00（灯光秀+免税）",
+      time: "12/31 · 17:00–20:00（灯光秀+免税）",
       desc: "一进明洞先看新世界巨幕跨年灯光秀！如选择 1/1 跳过新罗，请今晚在这里+乐天把线下免税一次买完，并在当晚完成 1/2 12:30 批的线上 App 比价下单。"
     },
     {
@@ -674,7 +674,7 @@ window.SEOUL_DATA = (() => {
       major: true,
       category: "perfume",
       district: "myeongdong",
-      time: "12/31 · 17:30–20:00（20:00闭店）",
+      time: "12/31 · 17:00–20:00（20:00闭店）",
       desc: "10F 免税店买 Gentle Monster、试香并在乐天/新罗/新世界三家 App 线上比价下单（三家均支持带标商品起飞前 3h 3시간전샵 下单）。百货顺逛 Marithé 与北面韩国限定白标（注意 1/1 百货闭店）。"
     },
     {
@@ -1476,24 +1476,15 @@ window.SEOUL_DATA = (() => {
           placeIds: ["galleria-east", "alo-dosan", "haus-nowhere-dosan", "mardi-dosan", "grove-apgujeong", "shinsegae-gangnam", "hyundai-trade-center", "cheongdam-sundubu"]
         },
         {
-          time: "13:25–16:45",
+          time: "13:25–16:30",
           transit: "岛山打车过圣水大桥仅约 15–20 分钟",
           title: "圣水洞核心店（雨夹雪瘦身版）",
           text: "把 Matin Kim / NYUNYU / Blue Elephant 移至明洞夜逛（开到 22:00–23:00），圣水集中逛：Musinsa 大林仓库 + Musinsa Standard + EQL + SATUR/COOR + Stand Oil（汉南无此店）+ Adidas 圣水 + Olive Young N 圣水（5 层最大，买齐术后修护），14:00 外带出炉的自然岛盐面包！圣水热食与下午茶补给推荐江南面屋圣水店（无午休酱香牛排锅，适合 5 人）及 Breadypost（玉米乳酪/培根韭菜椒盐卷饼，明洞亦有分店）；新沙牛肠圣水店（연무장길 5-9，11:00–22:30）就在主街可作烤牛肠顺路备选。",
           placeIds: ["musinsa-standard-seongsu", "musinsa-daerim", "eql-seongsu", "satur-seongsu", "coor-seongsu", "stand-oil-seongsu", "adidas-seongsu", "oliveyoung-n-seongsu", "jayeondo-salt-bread", "gangnam-myeonok-seongsu", "breadypost-seongsu", "sinsa-sogopchang-seongsu"]
         },
         {
-          time: "16:45–17:30（已砍）",
-          transit: "紧邻圣水！打车 5–10 分钟或地铁 1 站至紫阳站 2 号口（省 2 次过江）",
-          title: "【已砍】纛岛汉江公园（雨夹雪/结冰）",
-          imageInline: "assets/hangang-ramyeon.svg",
-          text: "12/31雨夹雪、夜间-12°C，户外段取消，时间给圣水和明洞；防水防滑鞋+伞+干袜子。",
-          warn: "术后前置提醒：明天做皮肤科的 4 人少喝高钠泡面浓汤，晚上多喝温水，避免次日面部水肿。",
-          placeIds: ["ttukseom-hangang"]
-        },
-        {
-          time: "17:30–20:00",
-          transit: "纛岛打车沿江边北路或 2/7 号线至明洞约 25–35 分钟；商圈内全步行",
+          time: "17:00–20:00",
+          transit: "圣水打车沿江边北路或 2/7 号线至明洞约 25–35 分钟；商圈内全步行",
           title: "明洞：乐天领免费公交卡（顺路）+ 线下免税 + Adidas M-Plaza",
           imageInline: "assets/myeongdong-nye.svg",
           text: "先乐天百货1F/B1凭护照领CHECK iN SEOUL免费卡（12/31截止，顺路才领；交通Mobile T-money已够），Noon Square领Olive Young宣传单可选；19:45 前完成乐天/新世界线下免税（GM 试戴购买+试香，省得 1/1 再跑新罗）与 TNF 白标/Marithé，去 명동8길 27 (M-Plaza) Adidas 做 DIY；旁边营业至 22:00–23:00 的 Matin Kim、EMIS、Blue Elephant、NYUNYU 晚饭前后都能从容逛！距 M-Plaza 步行 1 分钟的乌达里家酱蟹（开至 23:00–24:00，中文/支付宝友好）可作非烤肉或夜宵备选，但 1/1 术后 4 人勿吃生腌。",
