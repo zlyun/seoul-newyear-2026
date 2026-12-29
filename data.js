@@ -678,6 +678,20 @@ window.SEOUL_DATA = (() => {
       desc: "10F 免税店买 Gentle Monster、试香并在乐天/新罗/新世界三家 App 线上比价下单（三家均支持带标商品起飞前 3h 3시간전샵 下单）。百货顺逛 Marithé 与北面韩国限定白标（注意 1/1 百货闭店）。"
     },
     {
+      id: "ak-dutyfree-myeongdong",
+      name: "爱宝客免税店 AK Duty Free（Le Labo 返点最高）",
+      en: "AK Duty Free Myeongdong",
+      kr: "AK면세점 명동",
+      lat: 37.56380,
+      lng: 126.98280,
+      days: ["2"],
+      seq: "5++",
+      category: "perfume",
+      district: "myeongdong",
+      time: "12/31 · 17:00–20:00（明洞段顺路）",
+      desc: "乾行国际 SG 返点表（12.29）：LE LABO 爱宝客 22.5%（明洞最高，乐天 17%、新世界 13%）。买前联系客服申请团号，买完小票拍照发群登记；低于 7 折特价无返点，参加免税店活动一律 0 返点。库存不如乐天全，先确认 Santal 33 有货。"
+    },
+    {
       id: "adidas-myeongdong",
       name: "Adidas 明洞品牌旗舰店（M-Plaza DIY）",
       en: "Adidas Brand Flagship Seoul (M-Plaza)",
