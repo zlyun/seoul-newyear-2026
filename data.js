@@ -174,36 +174,7 @@ window.SEOUL_DATA = (() => {
       desc: "弘大 8 号口。蒜蓉+原味半半猪蹄配热辣刀削面，但 23:00 截单较紧，仅适合航班准点且 22:30 前能赶到；若延误直接去保承会馆/豚寿百（原备选 이대조뼈다귀 已改 22:30 截单已剔除）。"
     },
 
-    // === DAY 2 MORNING: HONGDAE HAIRCUT + YEONNAM + OLIVE YOUNG ===
-    {
-      id: "juno-hair-hongdae",
-      name: "JUNO HAIR 弘大入口店",
-      en: "JUNO HAIR Hongdae Station",
-      kr: "준오헤어 홍대입구역점",
-      lat: 37.55698,
-      lng: 126.92465,
-      days: ["2"],
-      seq: "1",
-      major: true,
-      category: "clinic",
-      district: "hongdae",
-      time: "12/31 · 09:30–10:45（1人剪发）",
-      desc: "大型连锁极稳，部分设计师支持中文（女生约 4 万₩起 / 男生约 3.5 万₩起）。建议提前在 Klook/KKday 约 09:30 开门第一批；同区备选 NaNalog（나나로그）。"
-    },
-    {
-      id: "nanalog-hongdae",
-      name: "NaNalog 弘大店（备选）",
-      en: "NaNalog Hair Hongdae",
-      kr: "나나로그",
-      lat: 37.55885,
-      lng: 126.92312,
-      days: ["2"],
-      approx: true,
-      category: "clinic",
-      district: "hongdae",
-      time: "12/31 · 09:30 备选",
-      desc: "小脸剪裁与个人发型咨询口碑极佳，可通过 Instagram DM 预约；同类型简约潮牌风格备选 AARKIN Hair Salon。"
-    },
+    // === DAY 2 MORNING: YEONNAM BRUNCH + OLIVE YOUNG (OPTIONAL) ===
     {
       id: "travel-maker",
       name: "Travel Maker 延南早午餐",
@@ -217,8 +188,8 @@ window.SEOUL_DATA = (() => {
       approx: true,
       category: "food",
       district: "hongdae",
-      time: "12/31 · 09:30–10:15（其余4人）",
-      desc: "弘大服装店 11:00 才开，另外 4 人步行 5 分钟逛延南洞吃美式早午餐热食暖身。"
+      time: "12/31 · 上午可选",
+      desc: "弘大服装店 11:00 才开，睡到自然醒后步行逛延南洞吃美式早午餐热食暖身。"
     },
     {
       id: "randys-donuts",
@@ -230,7 +201,7 @@ window.SEOUL_DATA = (() => {
       days: ["2"],
       category: "food",
       district: "hongdae",
-      time: "12/31 · 09:30–10:15（其余4人）",
+      time: "12/31 · 上午可选",
       desc: "延南洞延特勒公园旁热门早开甜甜圈与热美式咖啡点。"
     },
     {
@@ -244,7 +215,7 @@ window.SEOUL_DATA = (() => {
       approx: true,
       category: "food",
       district: "hongdae",
-      time: "12/31 · 09:30–10:15（其余4人）",
+      time: "12/31 · 上午可选",
       desc: "老牌人气精品咖啡店，招牌奶油摩卡 Cream Mocha 冬季极治愈。"
     },
     {
@@ -258,7 +229,7 @@ window.SEOUL_DATA = (() => {
       category: "beauty",
       district: "hongdae",
       time: "12/31 10:15–10:45 / 1/1 晚补货",
-      desc: "紧邻 JUNO HAIR 与弘大 8 号口，10:00–23:00 营业且元旦正常开！4 人等待剪发时可先扫基础日用品。"
+      desc: "弘大 8 号口附近，10:00–23:00 营业且元旦正常开！上午顺路可先扫基础日用品。"
     },
 
     // === DAY 2 LATE MORNING: GANGNAM GOYARD + DOSAN PARK LOOP ===
@@ -1360,7 +1331,6 @@ window.SEOUL_DATA = (() => {
       color: "#c84b31",
       points: [
         [37.56276, 126.90621], // Verdi Stay
-        [37.55698, 126.92465], // JUNO HAIR Hongdae
         [37.52845, 127.04145], // Galleria EAST Goyard
         [37.52581, 127.03590], // HAUS NOWHERE DOSAN
         [37.52355, 127.03689], // Alo Dosan
@@ -1473,14 +1443,11 @@ window.SEOUL_DATA = (() => {
       districtZoom: "seongsu",
       slots: [
         {
-          time: "09:30–10:45",
+          time: "上午可选–10:45",
           transit: "民宿叫 Venti / 2 辆普通车至弘大约 10 分钟",
-          title: "【方案 3】1 人弘大剪发 + 4 人延南洞早咖啡 & 先逛 Olive Young",
-          dualTrack: [
-            { who: "✂️ 剪发 1 人组", what: "提前预约 09:30 开门第一批 JUNO HAIR 弘大入口店（或 NaNalog），带好 3–5 张参考图。" },
-            { who: "☕ 另外 4 人组", what: "弘大服装店 11:00 才开，先步行逛延南洞 Travel Maker / Randy's Donuts / Tailor Coffee，10:00 逛 Olive Young 弘大 Town 店，10:45 弘大站汇合。" }
-          ],
-          placeIds: ["juno-hair-hongdae", "nanalog-hongdae", "travel-maker", "randys-donuts", "tailor-coffee", "oliveyoung-hongdae-town"]
+          title: "睡到自然醒 + 延南洞早咖啡 & 先逛 Olive Young（可选）",
+          text: "剪发已取消，上午不设固定集合时间。想逛的先去延南洞 Travel Maker / Randy's Donuts / Tailor Coffee，10:00 逛 Olive Young 弘大 Town 店，10:45 弘大站汇合去江南；不想逛的 10:30 从民宿直接出发。",
+          placeIds: ["travel-maker", "randys-donuts", "tailor-coffee", "oliveyoung-hongdae-town"]
         },
         {
           time: "11:15–13:10",
@@ -1704,12 +1671,11 @@ window.SEOUL_DATA = (() => {
     },
     {
       id: "howto",
-      label: "7. 雨夹雪备忘 & 弘大剪发实操",
+      label: "7. 雨夹雪备忘",
       intro: "12/31雨夹雪砍汉江户外段；1/1最高-7°C体感约-19°C，汉南步行砍半、帽围手套口罩全套。",
       items: [
         { name: "纛岛汉江室内煮面 4 步", kr: "뚝섬한강공원 세븐일레븐 아리랑하우스", desc: "① 在「7-Eleven 阿里郎之家」拿袋装泡面换厚纸碗 + 鸡蛋饭团；② 调料粉务必撒在面饼上方（别倒碗底会烧焦）；③ 扫条码放加热板按 Start；④ 倒数 1 分钟打蛋。剩汤倒进专用废汤桶（잔류통）。", where: "12/31 16:15 纛岛（紧邻圣水）", focusId: "ttukseom-hangang" },
         { name: "皮肤科术前汉江饮食提醒", kr: "세븐일레븐 아리랑하우스 실내석", desc: "阿里郎之家 1F 有暖气室内座，比室外帐篷暖和；但明天做皮肤科的 4 人仍建议少喝高钠泡面汤防面部浮肿。", where: "12/31 16:15 纛岛汉江公园", focusId: "ttukseom-hangang" },
-        { name: "弘大剪发预约与沟通", kr: "준오헤어 / 나나로그", desc: "最省心是在 Klook/KKday 搜 JUNO HAIR 中文约 12/31 09:30，或 IG DM 约 NaNalog。带 3–5 张正侧面发型图 + 用 Papago 写明细节（如勿打太薄/保留空气感）。", where: "12/31 09:30 弘大", focusId: "juno-hair-hongdae" }
       ]
     }
   ];
@@ -1719,7 +1685,6 @@ window.SEOUL_DATA = (() => {
       title: "出发前立刻预订与 App（5 件事）",
       items: [
         { id: "pre-1", text: "核对延世路联系方式（微信 Yonseiro_Clinic 无公开佐证）后书面确认 1/1 营业、闭店时间与 2+2 并行（备选 강남 오션의원 节假日 10:00–19:00）" },
-        { id: "pre-2", text: "Klook/KKday 或 IG DM 预约 12/31 09:30 弘大 JUNO HAIR / NaNalog（1 人剪发）" },
         { id: "pre-3", text: "预订 12/30 晚仁川接机 1 辆 9 座商务专车（5 人+5 箱直达 Verdi Stay）" },
         { id: "pre-4", text: "CatchTable Global 预订 12/31 20:00 世光羊大肠 乙支路3街店（세광양대창 을지로3가점）5 人跨年烤肉桌" },
         { id: "pre-5", text: "装好 Naver Map、Papago、CatchTable、三大免税店 App，且至少 2 部手机装好绑定好 Uber/Kakao T" }
