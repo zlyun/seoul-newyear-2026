@@ -174,50 +174,7 @@ window.SEOUL_DATA = (() => {
       desc: "弘大 8 号口。蒜蓉+原味半半猪蹄配热辣刀削面，但 23:00 截单较紧，仅适合航班准点且 22:30 前能赶到；若延误直接去保承会馆/豚寿百（原备选 이대조뼈다귀 已改 22:30 截单已剔除）。"
     },
 
-    // === DAY 2 MORNING: YEONNAM BRUNCH + OLIVE YOUNG (OPTIONAL) ===
-    {
-      id: "travel-maker",
-      name: "Travel Maker 延南早午餐",
-      en: "Travel Maker",
-      kr: "트래블메이커",
-      lat: 37.56085,
-      lng: 126.92462,
-      days: ["2"],
-      seq: "1+",
-      major: false,
-      approx: true,
-      category: "food",
-      district: "hongdae",
-      time: "12/31 · 上午可选",
-      desc: "弘大服装店 11:00 才开，睡到自然醒后步行逛延南洞吃美式早午餐热食暖身。"
-    },
-    {
-      id: "randys-donuts",
-      name: "Randy's Donuts 延南店",
-      en: "Randy's Donuts Yeonnam",
-      kr: "랜디스도넛 연남점",
-      lat: 37.56217,
-      lng: 126.92265,
-      days: ["2"],
-      category: "food",
-      district: "hongdae",
-      time: "12/31 · 上午可选",
-      desc: "延南洞延特勒公园旁热门早开甜甜圈与热美式咖啡点。"
-    },
-    {
-      id: "tailor-coffee",
-      name: "Tailor Coffee 延南店",
-      en: "Tailor Coffee Yeonnam",
-      kr: "테일러커피 연남",
-      lat: 37.56124,
-      lng: 126.92554,
-      days: ["2"],
-      approx: true,
-      category: "food",
-      district: "hongdae",
-      time: "12/31 · 上午可选",
-      desc: "老牌人气精品咖啡店，招牌奶油摩卡 Cream Mocha 冬季极治愈。"
-    },
+    // === DAY 2 MORNING: DIRECT TO GANGNAM (HONGDAE REMOVED) ===
     {
       id: "oliveyoung-hongdae-town",
       name: "Olive Young 弘大 Town 店",
@@ -225,10 +182,10 @@ window.SEOUL_DATA = (() => {
       kr: "올리브영 홍대 타운",
       lat: 37.55656,
       lng: 126.92425,
-      days: ["2", "3"],
+      days: ["3"],
       category: "beauty",
       district: "hongdae",
-      time: "12/31 10:15–10:45 / 1/1 晚补货",
+      time: "1/1 晚补货",
       desc: "弘大 8 号口附近，10:00–23:00 营业且元旦正常开！上午顺路可先扫基础日用品。"
     },
 
@@ -1437,21 +1394,21 @@ window.SEOUL_DATA = (() => {
     {
       day: "2",
       dateLabel: "Day 2 · 12 月 31 日（周四·核心血拼与跨年）",
-      title: "弘大/延南 → Galleria Goyard + 岛山圈 → 圣水核心店 → 明洞领卡/免税 → 世光烤肉",
+      title: "民宿直达 Galleria Goyard + 岛山圈 → 圣水核心店 → 明洞领卡/免税 → 世光烤肉",
       logic: "砍掉汝矣岛绕路省出 2 次过江与 25–45 分钟！上午逛完 Goyard 步行 10 分钟扫完 Alo Dosan、HAUS NOWHERE DOSAN、Mardi 与 Grove（提前规避 1/1 汉南闭店）；下午圣水核心店（雨夹雪砍纛岛汉江）；晚间明洞一次搞定免税与 23:00 路边店，随后吃新核实的世光羊大肠韩牛+牛肠大餐，乘延长地铁回麻浦。",
       image: "assets/seongsu-street.svg",
       districtZoom: "seongsu",
       slots: [
         {
-          time: "上午可选–10:45",
-          transit: "民宿叫 Venti / 2 辆普通车至弘大约 10 分钟",
-          title: "睡到自然醒 + 延南洞早咖啡 & 先逛 Olive Young（可选）",
-          text: "剪发已取消，上午不设固定集合时间。想逛的先去延南洞 Travel Maker / Randy's Donuts / Tailor Coffee，10:00 逛 Olive Young 弘大 Town 店，10:45 弘大站汇合去江南；不想逛的 10:30 从民宿直接出发。",
-          placeIds: ["travel-maker", "randys-donuts", "tailor-coffee", "oliveyoung-hongdae-town"]
+          time: "10:30 出发",
+          transit: "民宿叫 Venti / 2 辆普通车直达狎鸥亭 Galleria 约 40 分钟",
+          title: "睡到自然醒，民宿直达江南",
+          text: "剪发与弘大上午段已取消，9:30 起、10:30 从民宿直接出发去 Galleria，少一次转场。Olive Young 改在圣水 N 店和明洞店买，Mastercard 那单放明洞凑。",
+          placeIds: ["galleria-east"]
         },
         {
           time: "11:15–13:10",
-          transit: "弘大叫 Venti 或 2 辆车至 Galleria EAST 约 30–40 分钟；江南圈内全步行（约 10 分钟）",
+          transit: "江南圈内全步行（约 10 分钟）",
           title: "江南 Galleria EAST Goyard + 岛山公园 4 店连逛（大升级）",
           text: "11:15–12:00 先冲 Galleria 名品馆 EAST 1F 选 Goyard（带实体护照退税）；12:10–13:10 步行 10 分钟逛 Alo Dosan（B2–4F 亚洲旗舰大店，强过汉南小店）、HAUS NOWHERE DOSAN（GM+Tamburins+Nudake）、Mardi 岛山（12:00 开）与 Grove 狎鸥亭，一次消除 1/1 元旦闭店焦虑！如需就近吃热汤午饭，步行 5 分钟可达清潭嫩豆腐本店（청담순두부 본점）。",
           placeIds: ["galleria-east", "alo-dosan", "haus-nowhere-dosan", "mardi-dosan", "grove-apgujeong", "shinsegae-gangnam", "hyundai-trade-center", "cheongdam-sundubu"]
